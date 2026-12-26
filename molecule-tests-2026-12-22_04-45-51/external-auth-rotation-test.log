@@ -1,0 +1,1390 @@
+/bin/bash: line 1: go: command not found
+Pulling down latest helm-charts from remote repo to here: /tmp/KIALI-GIT/helm-charts
+Git repo for the helm charts is found here: /tmp/KIALI-GIT/helm-charts
+make[1]: Entering directory '/tmp/KIALI-GIT/helm-charts'
+Using helm from PATH: /home/jmazzite/bin/helm
+Will use this helm executable: helm
+helm version
+version.BuildInfo{Version:"v3.10.1", GitCommit:"9f88ccb6aee40b9a0535fcc7efea6055e1ef72c9", GitTreeState:"clean", GoVersion:"go1.18.7"}
+Building Helm Chart for Kiali operator
+==> Linting /tmp/KIALI-GIT/helm-charts/_output/charts/kiali-operator
+
+1 chart(s) linted, 0 chart(s) failed
+Successfully packaged chart and saved it to: /tmp/KIALI-GIT/helm-charts/_output/charts/kiali-operator-2.37.0-SNAPSHOT.tgz
+make[1]: Leaving directory '/tmp/KIALI-GIT/helm-charts'
+OCP repos: external=[default-route-openshift-image-registry.apps-crc.testing] internal=[image-registry.openshift-image-registry.svc:5000]
+
+Will auto-detect hosts to add based on the CLUSTER_REPO: default-route-openshift-image-registry.apps-crc.testing
+Auto-detected add host args: --add-host=kiali-istio-system.apps-crc.testing:127.0.0.1 --add-host=prometheus-istio-system.apps-crc.testing:127.0.0.1 --add-host=api.crc.testing:127.0.0.1 --add-host=oauth-openshift.apps-crc.testing:127.0.0.1 --add-host=hydra-public-ory.apps-crc.testing:127.0.0.1 --add-host=hydra-admin-ory.apps-crc.testing:127.0.0.1 --add-host=hydra-ui-ory.apps-crc.testing:127.0.0.1
+Will not rebuild kiali-molecule image.
+Cleaning up previous molecule resources and prepare volumes for a new run
+podman volume rm molecule-tests-volume 2>/dev/null || ( \
+	for c in $(podman ps -a --filter volume=molecule-tests-volume --format '{{.ID}}'); do \
+		podman kill "$c"; \
+		podman rm "$c"; \
+	done && \
+	podman volume exists molecule-tests-volume && echo "Podman volume already exists; deleting it" && podman volume rm molecule-tests-volume || true \
+	)
+podman volume create molecule-tests-volume
+molecule-tests-volume
+podman create -v molecule-tests-volume:/data --name molecule-volume-helper quay.io/fedora/fedora-minimal:latest sleep infinity
+dcc852edb1fc29ef40e504f77788027524d30d71eefd0bec9d4d5d3e588821aa
+podman start molecule-volume-helper
+molecule-volume-helper
+podman run --rm -v molecule-tests-volume:/data -v "/tmp/KIALI-GIT/helm-charts":/source:ro,Z quay.io/fedora/fedora-minimal cp -r /source /data/helm-charts-repo
+podman run --rm -v molecule-tests-volume:/data -v "$(realpath /tmp/KIALI-GIT/kiali/operator)":/source:ro,Z quay.io/fedora/fedora-minimal cp -r /source /data/operator
+podman run --rm -v molecule-tests-volume:/data -v "/home/jmazzite/.kube/config":/source:ro,Z quay.io/fedora/fedora-minimal cp -r /source /data/kubeconfig
+podman stop molecule-volume-helper
+time="2026-12-22T06:49:38-05:00" level=warning msg="StopSignal SIGTERM failed to stop container molecule-volume-helper in 10 seconds, resorting to SIGKILL"
+molecule-volume-helper
+podman rm molecule-volume-helper
+molecule-volume-helper
+Command "info" is deprecated, and will be removed in the future version.
+namespace/kiali-operator created
+secret/kiali-operator-pull-secret created
+secret/kiali-operator-pull-secret labeled
+podman run       --rm              --env KUBECONFIG=/tmp/molecule/kubeconfig       --env K8S_AUTH_KUBECONFIG=/tmp/molecule/kubeconfig       --env MOLECULE_CLUSTER_TYPE=openshift       --env MOLECULE_HELM_CHARTS_REPO=/tmp/molecule/helm-charts-repo       -v molecule-tests-volume:/tmp/molecule                            -w /tmp/molecule/operator       --network=host       --add-host=kiali-istio-system.apps-crc.testing:127.0.0.1 --add-host=prometheus-istio-system.apps-crc.testing:127.0.0.1 --add-host=api.crc.testing:127.0.0.1 --add-host=oauth-openshift.apps-crc.testing:127.0.0.1 --add-host=hydra-public-ory.apps-crc.testing:127.0.0.1 --add-host=hydra-admin-ory.apps-crc.testing:127.0.0.1 --add-host=hydra-ui-ory.apps-crc.testing:127.0.0.1       --env DORP=podman       --env OPERATOR_IMAGE_PULL_SECRET_NAME=kiali-operator-pull-secret       --env MOLECULE_KIALI_CR_SPEC_VERSION=default       --env PLUGIN_IMAGE_PULL_SECRET_JSON=       --env MOLECULE_OSSMCONSOLE_CR_SPEC_VERSION=default              --env MOLECULE_OPERATOR_PROFILER_ENABLED=true       --env MOLECULE_OPERATOR_INSTALLER=helm       --env MOLECULE_DUMP_LOGS_ON_ERROR=true              --env MOLECULE_WAIT_RETRIES=360       localhost/kiali-molecule:latest molecule       --debug       test              --scenario-name external-auth-rotation-test
+Running molecule test: scenario=external-auth-rotation-test (attempt=1)
+DEBUG    Validating schema /tmp/molecule/operator/molecule/external-auth-rotation-test/molecule.yml.
+WARNING  Driver podman does not provide a schema.
+INFO     external-auth-rotation-test scenario test matrix: prepare, converge, destroy
+INFO     Performing prerun with role_name_check=0...
+INFO     Adding '--pre' to ansible-galaxy collection install because we detected one collection being sourced from git.
+INFO     Running ansible-galaxy collection install -v --pre -r requirements.yml
+INFO     Set ANSIBLE_ROLES_PATH=roles:/home/runner/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles
+INFO     Running external-auth-rotation-test > prepare
+INFO     Sanity checks: 'podman'
+DEBUG: ANSIBLE ENVIRONMENT:
+ANSIBLE_COLLECTIONS_PATH: /home/runner/.cache/molecule/operator/external-auth-rotation-test/collections:/home/runner/.ansible/collections:/usr/share/ansible/collections:/etc/ansible/collections
+ANSIBLE_CONFIG: /home/runner/.cache/molecule/operator/external-auth-rotation-test/ansible.cfg
+ANSIBLE_FILTER_PLUGINS: /usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/filter:/home/runner/.cache/molecule/operator/external-auth-rotation-test/plugins/filter:/tmp/molecule/operator/plugins/filter:/home/runner/.ansible/plugins/filter:/usr/share/ansible/plugins/filter
+ANSIBLE_LIBRARY: /usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/modules:/usr/local/lib/python3.11/site-packages/molecule_plugins/vagrant/modules:/home/runner/.cache/molecule/operator/external-auth-rotation-test/library:/tmp/molecule/operator/library:/home/runner/.ansible/plugins/modules:/usr/share/ansible/plugins/modules
+ANSIBLE_ROLES_PATH: /home/runner/.cache/molecule/operator/external-auth-rotation-test/roles:/tmp/molecule:/home/runner/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles
+
+DEBUG: MOLECULE ENVIRONMENT:
+MOLECULE_CLUSTER_TYPE: openshift
+MOLECULE_DEBUG: 'True'
+MOLECULE_DEPENDENCY_NAME: galaxy
+MOLECULE_DRIVER_NAME: podman
+MOLECULE_DUMP_LOGS_ON_ERROR: 'true'
+MOLECULE_ENV_FILE: /tmp/molecule/operator/.env.yml
+MOLECULE_EPHEMERAL_DIRECTORY: /home/runner/.cache/molecule/operator/external-auth-rotation-test
+MOLECULE_FILE: /home/runner/.cache/molecule/operator/external-auth-rotation-test/molecule.yml
+MOLECULE_HELM_CHARTS_REPO: /tmp/molecule/helm-charts-repo
+MOLECULE_INSTANCE_CONFIG: /home/runner/.cache/molecule/operator/external-auth-rotation-test/instance_config.yml
+MOLECULE_INVENTORY_FILE: /home/runner/.cache/molecule/operator/external-auth-rotation-test/inventory/ansible_inventory.yml
+MOLECULE_KIALI_CR_SPEC_VERSION: default
+MOLECULE_OPERATOR_INSTALLER: helm
+MOLECULE_OPERATOR_PROFILER_ENABLED: 'true'
+MOLECULE_OSSMCONSOLE_CR_SPEC_VERSION: default
+MOLECULE_PROJECT_DIRECTORY: /tmp/molecule/operator
+MOLECULE_PROVISIONER_NAME: ansible
+MOLECULE_SCENARIO_DIRECTORY: /tmp/molecule/operator/molecule/external-auth-rotation-test
+MOLECULE_SCENARIO_NAME: external-auth-rotation-test
+MOLECULE_STATE_FILE: /home/runner/.cache/molecule/operator/external-auth-rotation-test/state.yml
+MOLECULE_VERIFIER_NAME: ansible
+MOLECULE_VERIFIER_TEST_DIRECTORY: /tmp/molecule/operator/molecule/external-auth-rotation-test/tests
+MOLECULE_WAIT_RETRIES: '360'
+
+DEBUG: SHELL REPLAY:
+ANSIBLE_COLLECTIONS_PATH=/home/runner/.cache/molecule/operator/external-auth-rotation-test/collections:/home/runner/.ansible/collections:/usr/share/ansible/collections:/etc/ansible/collections ANSIBLE_CONFIG=/home/runner/.cache/molecule/operator/external-auth-rotation-test/ansible.cfg ANSIBLE_FILTER_PLUGINS=/usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/filter:/home/runner/.cache/molecule/operator/external-auth-rotation-test/plugins/filter:/tmp/molecule/operator/plugins/filter:/home/runner/.ansible/plugins/filter:/usr/share/ansible/plugins/filter ANSIBLE_LIBRARY=/usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/modules:/usr/local/lib/python3.11/site-packages/molecule_plugins/vagrant/modules:/home/runner/.cache/molecule/operator/external-auth-rotation-test/library:/tmp/molecule/operator/library:/home/runner/.ansible/plugins/modules:/usr/share/ansible/plugins/modules ANSIBLE_ROLES_PATH=/home/runner/.cache/molecule/operator/external-auth-rotation-test/roles:/tmp/molecule:/home/runner/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles MOLECULE_CLUSTER_TYPE=openshift MOLECULE_DEBUG=True MOLECULE_DEPENDENCY_NAME=galaxy MOLECULE_DRIVER_NAME=podman MOLECULE_DUMP_LOGS_ON_ERROR=true MOLECULE_ENV_FILE=/tmp/molecule/operator/.env.yml MOLECULE_EPHEMERAL_DIRECTORY=/home/runner/.cache/molecule/operator/external-auth-rotation-test MOLECULE_FILE=/home/runner/.cache/molecule/operator/external-auth-rotation-test/molecule.yml MOLECULE_HELM_CHARTS_REPO=/tmp/molecule/helm-charts-repo MOLECULE_INSTANCE_CONFIG=/home/runner/.cache/molecule/operator/external-auth-rotation-test/instance_config.yml MOLECULE_INVENTORY_FILE=/home/runner/.cache/molecule/operator/external-auth-rotation-test/inventory/ansible_inventory.yml MOLECULE_KIALI_CR_SPEC_VERSION=default MOLECULE_OPERATOR_INSTALLER=helm MOLECULE_OPERATOR_PROFILER_ENABLED=true MOLECULE_OSSMCONSOLE_CR_SPEC_VERSION=default MOLECULE_PROJECT_DIRECTORY=/tmp/molecule/operator MOLECULE_PROVISIONER_NAME=ansible MOLECULE_SCENARIO_DIRECTORY=/tmp/molecule/operator/molecule/external-auth-rotation-test MOLECULE_SCENARIO_NAME=external-auth-rotation-test MOLECULE_STATE_FILE=/home/runner/.cache/molecule/operator/external-auth-rotation-test/state.yml MOLECULE_VERIFIER_NAME=ansible MOLECULE_VERIFIER_TEST_DIRECTORY=/tmp/molecule/operator/molecule/external-auth-rotation-test/tests MOLECULE_WAIT_RETRIES=360
+
+
+PLAY [Prepare] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+PLAY [Create OpenShift Security Context Constraints] ***************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [include_tasks] ***********************************************************
+included: /tmp/molecule/operator/molecule/common/cluster-info.yml for localhost
+
+TASK [Get information about the cluster] ***************************************
+ok: [localhost]
+
+TASK [Determine the cluster type] **********************************************
+ok: [localhost]
+
+TASK [Create anyuid Security Context Constraint for grafana-echo] **************
+changed: [localhost]
+
+PLAY [Prepare] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [include_tasks] ***********************************************************
+included: /tmp/molecule/operator/molecule/common/cluster-info.yml for localhost
+
+TASK [Get information about the cluster] ***************************************
+ok: [localhost]
+
+TASK [Determine the cluster type] **********************************************
+ok: [localhost]
+
+TASK [Determine if the operator installation is managed externally or not] *****
+ok: [localhost]
+
+TASK [Make sure the operator namespace exists] *********************************
+ok: [localhost]
+
+TASK [Find the latest Operator Helm Chart] *************************************
+changed: [localhost]
+
+TASK [set_fact] ****************************************************************
+ok: [localhost]
+
+TASK [fail] ********************************************************************
+skipping: [localhost]
+
+TASK [Install Operator via Helm] ***********************************************
+changed: [localhost]
+
+TASK [Get the externally managed operator deployment] **************************
+skipping: [localhost]
+
+TASK [Validate that the externally managed operator will process the Kiali CR] ***
+skipping: [localhost]
+
+TASK [Validate that the externally managed operator can demonstrate rejection] ***
+skipping: [localhost]
+
+TASK [Validate that the externally managed operator watches the fixture namespaces] ***
+skipping: [localhost]
+
+TASK [Make sure the CR namespace exists] ***************************************
+ok: [localhost]
+
+TASK [Wait for the CRD to be established] **************************************
+ok: [localhost]
+
+TASK [Prepare initial Kiali CR definition based solely on the template] ********
+ok: [localhost]
+
+TASK [Create Kiali CR] *********************************************************
+changed: [localhost]
+
+TASK [Asserting that Kiali is Deployed] ****************************************
+FAILED - RETRYING: [localhost]: Asserting that Kiali is Deployed (360 retries left).
+FAILED - RETRYING: [localhost]: Asserting that Kiali is Deployed (359 retries left).
+FAILED - RETRYING: [localhost]: Asserting that Kiali is Deployed (358 retries left).
+FAILED - RETRYING: [localhost]: Asserting that Kiali is Deployed (357 retries left).
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=20   changed=4    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0
+
+INFO     Running external-auth-rotation-test > converge
+DEBUG: ANSIBLE ENVIRONMENT:
+ANSIBLE_COLLECTIONS_PATH: /home/runner/.cache/molecule/operator/external-auth-rotation-test/collections:/home/runner/.ansible/collections:/usr/share/ansible/collections:/etc/ansible/collections
+ANSIBLE_CONFIG: /home/runner/.cache/molecule/operator/external-auth-rotation-test/ansible.cfg
+ANSIBLE_FILTER_PLUGINS: /usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/filter:/home/runner/.cache/molecule/operator/external-auth-rotation-test/plugins/filter:/tmp/molecule/operator/plugins/filter:/home/runner/.ansible/plugins/filter:/usr/share/ansible/plugins/filter
+ANSIBLE_LIBRARY: /usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/modules:/usr/local/lib/python3.11/site-packages/molecule_plugins/vagrant/modules:/home/runner/.cache/molecule/operator/external-auth-rotation-test/library:/tmp/molecule/operator/library:/home/runner/.ansible/plugins/modules:/usr/share/ansible/plugins/modules
+ANSIBLE_ROLES_PATH: /home/runner/.cache/molecule/operator/external-auth-rotation-test/roles:/tmp/molecule:/home/runner/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles
+
+DEBUG: MOLECULE ENVIRONMENT:
+MOLECULE_CLUSTER_TYPE: openshift
+MOLECULE_DEBUG: 'True'
+MOLECULE_DEPENDENCY_NAME: galaxy
+MOLECULE_DRIVER_NAME: podman
+MOLECULE_DUMP_LOGS_ON_ERROR: 'true'
+MOLECULE_ENV_FILE: /tmp/molecule/operator/.env.yml
+MOLECULE_EPHEMERAL_DIRECTORY: /home/runner/.cache/molecule/operator/external-auth-rotation-test
+MOLECULE_FILE: /home/runner/.cache/molecule/operator/external-auth-rotation-test/molecule.yml
+MOLECULE_HELM_CHARTS_REPO: /tmp/molecule/helm-charts-repo
+MOLECULE_INSTANCE_CONFIG: /home/runner/.cache/molecule/operator/external-auth-rotation-test/instance_config.yml
+MOLECULE_INVENTORY_FILE: /home/runner/.cache/molecule/operator/external-auth-rotation-test/inventory/ansible_inventory.yml
+MOLECULE_KIALI_CR_SPEC_VERSION: default
+MOLECULE_OPERATOR_INSTALLER: helm
+MOLECULE_OPERATOR_PROFILER_ENABLED: 'true'
+MOLECULE_OSSMCONSOLE_CR_SPEC_VERSION: default
+MOLECULE_PROJECT_DIRECTORY: /tmp/molecule/operator
+MOLECULE_PROVISIONER_NAME: ansible
+MOLECULE_SCENARIO_DIRECTORY: /tmp/molecule/operator/molecule/external-auth-rotation-test
+MOLECULE_SCENARIO_NAME: external-auth-rotation-test
+MOLECULE_STATE_FILE: /home/runner/.cache/molecule/operator/external-auth-rotation-test/state.yml
+MOLECULE_VERIFIER_NAME: ansible
+MOLECULE_VERIFIER_TEST_DIRECTORY: /tmp/molecule/operator/molecule/external-auth-rotation-test/tests
+MOLECULE_WAIT_RETRIES: '360'
+
+DEBUG: SHELL REPLAY:
+ANSIBLE_COLLECTIONS_PATH=/home/runner/.cache/molecule/operator/external-auth-rotation-test/collections:/home/runner/.ansible/collections:/usr/share/ansible/collections:/etc/ansible/collections ANSIBLE_CONFIG=/home/runner/.cache/molecule/operator/external-auth-rotation-test/ansible.cfg ANSIBLE_FILTER_PLUGINS=/usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/filter:/home/runner/.cache/molecule/operator/external-auth-rotation-test/plugins/filter:/tmp/molecule/operator/plugins/filter:/home/runner/.ansible/plugins/filter:/usr/share/ansible/plugins/filter ANSIBLE_LIBRARY=/usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/modules:/usr/local/lib/python3.11/site-packages/molecule_plugins/vagrant/modules:/home/runner/.cache/molecule/operator/external-auth-rotation-test/library:/tmp/molecule/operator/library:/home/runner/.ansible/plugins/modules:/usr/share/ansible/plugins/modules ANSIBLE_ROLES_PATH=/home/runner/.cache/molecule/operator/external-auth-rotation-test/roles:/tmp/molecule:/home/runner/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles MOLECULE_CLUSTER_TYPE=openshift MOLECULE_DEBUG=True MOLECULE_DEPENDENCY_NAME=galaxy MOLECULE_DRIVER_NAME=podman MOLECULE_DUMP_LOGS_ON_ERROR=true MOLECULE_ENV_FILE=/tmp/molecule/operator/.env.yml MOLECULE_EPHEMERAL_DIRECTORY=/home/runner/.cache/molecule/operator/external-auth-rotation-test MOLECULE_FILE=/home/runner/.cache/molecule/operator/external-auth-rotation-test/molecule.yml MOLECULE_HELM_CHARTS_REPO=/tmp/molecule/helm-charts-repo MOLECULE_INSTANCE_CONFIG=/home/runner/.cache/molecule/operator/external-auth-rotation-test/instance_config.yml MOLECULE_INVENTORY_FILE=/home/runner/.cache/molecule/operator/external-auth-rotation-test/inventory/ansible_inventory.yml MOLECULE_KIALI_CR_SPEC_VERSION=default MOLECULE_OPERATOR_INSTALLER=helm MOLECULE_OPERATOR_PROFILER_ENABLED=true MOLECULE_OSSMCONSOLE_CR_SPEC_VERSION=default MOLECULE_PROJECT_DIRECTORY=/tmp/molecule/operator MOLECULE_PROVISIONER_NAME=ansible MOLECULE_SCENARIO_DIRECTORY=/tmp/molecule/operator/molecule/external-auth-rotation-test MOLECULE_SCENARIO_NAME=external-auth-rotation-test MOLECULE_STATE_FILE=/home/runner/.cache/molecule/operator/external-auth-rotation-test/state.yml MOLECULE_VERIFIER_NAME=ansible MOLECULE_VERIFIER_TEST_DIRECTORY=/tmp/molecule/operator/molecule/external-auth-rotation-test/tests MOLECULE_WAIT_RETRIES=360
+
+
+PLAY [Tests] *******************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [include_tasks] ***********************************************************
+included: /tmp/molecule/operator/molecule/external-auth-rotation-test/../common/cluster-info.yml for localhost
+
+TASK [Get information about the cluster] ***************************************
+ok: [localhost]
+
+TASK [Determine the cluster type] **********************************************
+ok: [localhost]
+
+TASK [Get Kiali CR if present] *************************************************
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+ok: [localhost] => {
+    "msg": "Present Kiali CR: {'apiVersion': 'kiali.io/v1alpha1', 'kind': 'Kiali', 'metadata': {'creationTimestamp': '2026-12-22T11:50:40Z', 'finalizers': ['kiali.io/finalizer'], 'generation': 1, 'managedFields': [{'apiVersion': 'kiali.io/v1alpha1', 'fieldsType': 'FieldsV1', 'fieldsV1': {'f:spec': {'.': {}, 'f:ai': {'.': {}, 'f:chat': {'.': {}, 'f:default_provider': {}, 'f:enabled': {}, 'f:max_tool_iterations': {}, 'f:providers': {}}, 'f:enabled': {}, 'f:metrics': {}}, 'f:auth': {'.': {}, 'f:strategy': {}}, 'f:deployment': {'.': {}, 'f:cluster_wide_access': {}, 'f:image_digest': {}, 'f:image_name': {}, 'f:image_pull_policy': {}, 'f:image_version': {}, 'f:ingress': {'.': {}, 'f:class_name': {}, 'f:enabled': {}}, 'f:instance_name': {}, 'f:logger': {'.': {}, 'f:log_format': {}, 'f:log_level': {}, 'f:log_prometheus_queries': {}, 'f:sampler_rate': {}, 'f:time_field_format': {}}, 'f:namespace': {}, 'f:probes': {'.': {}, 'f:liveness': {'.': {}, 'f:initial_delay_seconds': {}, 'f:period_seconds': {}}, 'f:readiness': {'.': {}, 'f:initial_delay_seconds': {}, 'f:period_seconds': {}}, 'f:startup': {'.': {}, 'f:failure_threshold': {}, 'f:initial_delay_seconds': {}, 'f:period_seconds': {}}}, 'f:remote_cluster_resources_only': {}, 'f:replicas': {}, 'f:secret_name': {}, 'f:service_type': {}, 'f:view_only_mode': {}}, 'f:external_services': {'.': {}, 'f:custom_dashboards': {'.': {}, 'f:discovery_auto_threshold': {}, 'f:discovery_enabled': {}, 'f:enabled': {}, 'f:is_core': {}, 'f:namespace_label': {}, 'f:prometheus': {'.': {}, 'f:auth': {'.': {}, 'f:cert_file': {}, 'f:insecure_skip_verify': {}, 'f:key_file': {}, 'f:password': {}, 'f:token': {}, 'f:type': {}, 'f:use_kiali_token': {}, 'f:username': {}}, 'f:cache_duration': {}, 'f:cache_enabled': {}, 'f:cache_expiration': {}, 'f:is_core': {}}}, 'f:grafana': {'.': {}, 'f:auth': {'.': {}, 'f:insecure_skip_verify': {}, 'f:password': {}, 'f:type': {}, 'f:use_kiali_token': {}, 'f:username': {}}, 'f:dashboards': {}, 'f:enabled': {}, 'f:external_url': {}, 'f:internal_url': {}, 'f:is_core': {}}, 'f:perses': {'.': {}, 'f:enabled': {}, 'f:is_core': {}, 'f:project': {}, 'f:url_format': {}}, 'f:prometheus': {'.': {}, 'f:auth': {'.': {}, 'f:insecure_skip_verify': {}, 'f:oauth2': {'.': {}, 'f:auth_style': {}, 'f:client_id': {}, 'f:client_secret': {}, 'f:token_url': {}}, 'f:type': {}, 'f:use_kiali_token': {}}, 'f:cache_duration': {}, 'f:cache_enabled': {}, 'f:cache_expiration': {}, 'f:enabled': {}, 'f:is_core': {}}, 'f:tracing': {'.': {}, 'f:auth': {'.': {}, 'f:cert_file': {}, 'f:insecure_skip_verify': {}, 'f:key_file': {}, 'f:password': {}, 'f:token': {}, 'f:type': {}, 'f:use_kiali_token': {}, 'f:username': {}}, 'f:disable_version_check': {}, 'f:enabled': {}, 'f:grpc_port': {}, 'f:is_core': {}, 'f:namespace_selector': {}, 'f:provider': {}, 'f:query_timeout': {}, 'f:use_grpc': {}, 'f:use_waypoint_name': {}}}, 'f:version': {}}}, 'manager': 'OpenAPI-Generator', 'operation': 'Update', 'time': '2026-12-22T11:50:40Z'}, {'apiVersion': 'kiali.io/v1alpha1', 'fieldsType': 'FieldsV1', 'fieldsV1': {'f:metadata': {'f:finalizers': {'.': {}, 'v:\"kiali.io/finalizer\"': {}}}}, 'manager': 'ansible-operator', 'operation': 'Update', 'time': '2026-12-22T11:50:40Z'}, {'apiVersion': 'kiali.io/v1alpha1', 'fieldsType': 'FieldsV1', 'fieldsV1': {'f:status': {'f:deployment': {'.': {}, 'f:instanceName': {}, 'f:namespace': {}, 'f:remoteClusterResourcesOnly': {}}, 'f:environment': {'.': {}, 'f:isOpenshift': {}, 'f:kubernetesVersion': {}, 'f:openshiftVersion': {}, 'f:operatorVersion': {}}, 'f:progress': {'.': {}, 'f:duration': {}, 'f:message': {}}, 'f:specVersion': {}}}, 'manager': 'OpenAPI-Generator', 'operation': 'Update', 'subresource': 'status', 'time': '2026-12-22T11:51:01Z'}, {'apiVersion': 'kiali.io/v1alpha1', 'fieldsType': 'FieldsV1', 'fieldsV1': {'f:status': {'.': {}, 'f:conditions': {}}}, 'manager': 'ansible-operator', 'operation': 'Update', 'subresource': 'status', 'time': '2026-12-22T11:51:01Z'}], 'name': 'kiali', 'namespace': 'kiali-operator', 'resourceVersion': '57665', 'uid': 'ecdad1e3-24cb-4d83-8f55-a4495ea115f9'}, 'spec': {'ai': {'chat': {'default_provider': 'enabled-provider', 'enabled': True, 'max_tool_iterations': 5, 'providers': [{'config': 'default', 'default_model': 'enabled-model', 'enabled': True, 'insecure_skip_verify': False, 'key': 'inline-enabled-provider-key', 'models': [{'enabled': True, 'key': 'inline-enabled-model-key', 'model': 'gpt-4', 'name': 'enabled-model'}, {'enabled': False, 'key': 'inline-disabled-model-key', 'model': 'gpt-3.5', 'name': 'disabled-model'}], 'name': 'enabled-provider', 'type': 'openai'}, {'config': 'azure', 'default_model': 'model-under-disabled-provider', 'enabled': False, 'insecure_skip_verify': False, 'key': 'inline-disabled-provider-key', 'models': [{'enabled': True, 'key': 'inline-model-under-disabled-provider-key', 'model': 'gpt-4-azure', 'name': 'model-under-disabled-provider'}], 'name': 'disabled-provider', 'type': 'openai'}]}, 'enabled': True, 'metrics': False}, 'auth': {'strategy': 'anonymous'}, 'deployment': {'cluster_wide_access': True, 'image_digest': '', 'image_name': 'quay.io/kiali/kiali', 'image_pull_policy': 'Always', 'image_version': 'latest', 'ingress': {'class_name': 'nginx', 'enabled': True}, 'instance_name': 'kiali', 'logger': {'log_format': 'text', 'log_level': 'debug', 'log_prometheus_queries': False, 'sampler_rate': '1', 'time_field_format': '2006-01-02T15:04:05Z07:00'}, 'namespace': 'istio-system', 'probes': {'liveness': {'initial_delay_seconds': 1, 'period_seconds': 1}, 'readiness': {'initial_delay_seconds': 1, 'period_seconds': 1}, 'startup': {'failure_threshold': 60, 'initial_delay_seconds': 1, 'period_seconds': 1}}, 'remote_cluster_resources_only': False, 'replicas': 1, 'secret_name': 'kiali', 'service_type': 'NodePort', 'view_only_mode': False}, 'external_services': {'custom_dashboards': {'discovery_auto_threshold': 10, 'discovery_enabled': 'auto', 'enabled': True, 'is_core': False, 'namespace_label': 'namespace', 'prometheus': {'auth': {'cert_file': '', 'insecure_skip_verify': False, 'key_file': '', 'password': '', 'token': '', 'type': 'none', 'use_kiali_token': False, 'username': ''}, 'cache_duration': 7, 'cache_enabled': True, 'cache_expiration': 300, 'is_core': True}}, 'grafana': {'auth': {'insecure_skip_verify': False, 'password': 'echo-pass1', 'type': 'basic', 'use_kiali_token': False, 'username': 'echo-user1'}, 'dashboards': [{'name': 'Istio Service Dashboard', 'variables': {'app': '', 'datasource': '', 'namespace': 'istio-system', 'service': '', 'version': '', 'workload': ''}}], 'enabled': True, 'external_url': 'https://grafana-echo.istio-system:8443', 'internal_url': 'https://grafana-echo.istio-system:8443', 'is_core': False}, 'perses': {'enabled': False, 'is_core': False, 'project': 'istio', 'url_format': ''}, 'prometheus': {'auth': {'insecure_skip_verify': False, 'oauth2': {'auth_style': 'header', 'client_id': 'test-prometheus-client', 'client_secret': 'inline-prometheus-secret', 'token_url': 'https://idp.example.com/token'}, 'type': 'oauth2', 'use_kiali_token': False}, 'cache_duration': 7, 'cache_enabled': True, 'cache_expiration': 300, 'enabled': True, 'is_core': True}, 'tracing': {'auth': {'cert_file': '', 'insecure_skip_verify': False, 'key_file': '', 'password': '', 'token': '', 'type': 'none', 'use_kiali_token': False, 'username': ''}, 'disable_version_check': False, 'enabled': False, 'grpc_port': 9095, 'is_core': False, 'namespace_selector': True, 'provider': 'jaeger', 'query_timeout': 5, 'use_grpc': True, 'use_waypoint_name': False}}, 'version': 'default'}, 'status': {'conditions': [{'ansibleResult': {'changed': 12, 'completion': '2026-12-22T11:51:01.540827+00:00', 'failures': 0, 'ok': 95, 'skipped': 82}, 'lastTransitionTime': '2026-12-22T11:50:40Z', 'message': 'Awaiting next reconciliation', 'reason': 'Successful', 'status': 'True', 'type': 'Running'}, {'lastTransitionTime': '2026-12-22T11:51:01Z', 'message': 'Last reconciliation succeeded', 'reason': 'Successful', 'status': 'True', 'type': 'Successful'}, {'lastTransitionTime': '2026-12-22T11:51:01Z', 'message': '', 'reason': '', 'status': 'False', 'type': 'Failure'}], 'deployment': {'instanceName': 'kiali', 'namespace': 'istio-system', 'remoteClusterResourcesOnly': False}, 'environment': {'isOpenshift': True, 'kubernetesVersion': '1.35.5', 'openshiftVersion': '4.22.1', 'operatorVersion': 'v2.37.0-SNAPSHOT'}, 'progress': {'duration': '0:00:19', 'message': '7. Finished all resource creation'}, 'specVersion': 'default'}}"
+}
+
+TASK [Get Kiali Configmap] *****************************************************
+ok: [localhost]
+
+TASK [Format Configmap] ********************************************************
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+ok: [localhost] => {
+    "msg": "Present Kiali ConfigMap: {'additional_display_details': [{'annotation': 'kiali.io/api-spec', 'icon_annotation': 'kiali.io/api-type', 'title': 'API Documentation'}], 'ai': {'chat': {'allowed_users': [], 'default_provider': 'enabled-provider', 'enabled': True, 'max_tool_iterations': 5, 'providers': [{'config': 'default', 'default_model': 'enabled-model', 'enabled': True, 'insecure_skip_verify': False, 'key': 'inline-enabled-provider-key', 'models': [{'enabled': True, 'key': 'inline-enabled-model-key', 'model': 'gpt-4', 'name': 'enabled-model'}, {'enabled': False, 'key': 'inline-disabled-model-key', 'model': 'gpt-3.5', 'name': 'disabled-model'}], 'name': 'enabled-provider', 'type': 'openai'}, {'config': 'azure', 'default_model': 'model-under-disabled-provider', 'enabled': False, 'insecure_skip_verify': False, 'key': 'inline-disabled-provider-key', 'models': [{'enabled': True, 'key': 'inline-model-under-disabled-provider-key', 'model': 'gpt-4-azure', 'name': 'model-under-disabled-provider'}], 'name': 'disabled-provider', 'type': 'openai'}], 'store_config': {'enabled': True, 'inactivity_timeout': '30m', 'max_cache_memory_mb': 1024, 'reduce_threshold': 15, 'reduce_with_ai': False}, 'tools': {}}, 'consumption': {'allowed_users_dashboard': [], 'budgets': [], 'prices_config_map': ''}, 'enabled': True, 'metrics': False}, 'auth': {'openid': {'additional_request_params': {}, 'allowed_domains': [], 'api_proxy': '', 'api_proxy_ca_data': '', 'api_token': 'id_token', 'authentication_timeout': 300, 'authorization_endpoint': '', 'client_id': '', 'disable_rbac': False, 'discovery_override': {'authorization_endpoint': '', 'end_session_endpoint': '', 'jwks_uri': '', 'token_endpoint': '', 'userinfo_endpoint': ''}, 'http_proxy': '', 'https_proxy': '', 'insecure_skip_verify_tls': False, 'issuer_uri': '', 'post_logout_redirect_uri': '', 'scopes': ['openid', 'profile', 'email'], 'username_claim': 'sub'}, 'openshift': {'impersonation': {'allowed_groups': [], 'allowed_users': [], 'enabled': False}, 'insecure_skip_verify_tls': False}, 'strategy': 'anonymous'}, 'clustering': {'autodetect_secrets': {'enabled': True, 'label': 'kiali.io/multiCluster=true'}, 'clusters': [], 'enable_exec_provider': False, 'ignore_home_cluster': False, 'kiali_urls': []}, 'custom_dashboards': [], 'deployment': {'additional_pod_containers_yaml': [], 'additional_pod_init_containers_yaml': [], 'affinity': {'node': {}, 'pod': {}, 'pod_anti': {}}, 'cluster_wide_access': True, 'configmap_annotations': {}, 'custom_envs': [], 'custom_secrets': [], 'discovery_selectors': {}, 'dns': {'config': {}, 'policy': ''}, 'extra_labels': {}, 'host_aliases': [], 'hpa': {'api_version': 'autoscaling/v2', 'spec': {}}, 'image_digest': '', 'image_name': 'quay.io/kiali/kiali', 'image_pull_policy': 'Always', 'image_pull_secrets': [], 'image_version': 'latest', 'ingress': {'additional_labels': {}, 'class_name': 'nginx', 'enabled': True}, 'instance_name': 'kiali', 'logger': {'log_format': 'text', 'log_level': 'debug', 'log_prometheus_queries': False, 'sampler_rate': '1', 'time_field_format': '2006-01-02T15:04:05Z07:00'}, 'namespace': 'istio-system', 'network_policy': {'enabled': True}, 'node_selector': {}, 'pod_annotations': {'proxy.istio.io/config': '{ \"holdApplicationUntilProxyStarts\": true }'}, 'pod_disruption_budget': {'api_version': 'policy/v1', 'spec': {}}, 'pod_labels': {}, 'priority_class_name': '', 'probes': {'liveness': {'initial_delay_seconds': 1, 'period_seconds': 1}, 'readiness': {'initial_delay_seconds': 1, 'period_seconds': 1}, 'startup': {'failure_threshold': 60, 'initial_delay_seconds': 1, 'period_seconds': 1}}, 'remote_cluster_resources_only': False, 'replicas': 1, 'resources': {'limits': {'memory': '1Gi'}, 'requests': {'cpu': '10m', 'memory': '64Mi'}}, 'secret_name': 'kiali', 'security_context': {}, 'service_annotations': {}, 'service_labels': {}, 'service_type': 'NodePort', 'strategy': {}, 'tls_config': {'cipher_suites': [], 'max_version': '', 'min_version': '', 'source': 'auto'}, 'tolerations': [], 'topology_spread_constraints': [], 'version_label': 'master', 'view_only_mode': False}, 'extensions': [], 'external_services': {'custom_dashboards': {'discovery_auto_threshold': 10, 'discovery_enabled': 'auto', 'enabled': True, 'is_core': False, 'namespace_label': 'namespace', 'prometheus': {'auth': {'cert_file': '', 'insecure_skip_verify': False, 'key_file': '', 'oauth2': {'audience': '', 'auth_style': 'header', 'client_id': '', 'client_secret': '', 'scopes': [], 'token_url': ''}, 'password': '', 'token': '', 'type': 'none', 'use_kiali_token': False, 'username': ''}, 'cache_duration': 7, 'cache_enabled': True, 'cache_expiration': 300, 'custom_headers': {}, 'health_check_url': '', 'is_core': True, 'query_scope': {}, 'thanos_proxy': {'enabled': False, 'retention_period': '7d', 'scrape_interval': '30s'}, 'url': ''}}, 'grafana': {'auth': {'insecure_skip_verify': False, 'oauth2': {'audience': '', 'auth_style': 'header', 'client_id': '', 'client_secret': '', 'scopes': [], 'token_url': ''}, 'password': 'echo-pass1', 'token': '', 'type': 'basic', 'use_kiali_token': False, 'username': 'echo-user1'}, 'dashboards': [{'name': 'Istio Service Dashboard', 'variables': {'app': '', 'datasource': '', 'namespace': 'istio-system', 'service': '', 'version': '', 'workload': ''}}], 'datasource_uid': '', 'enabled': True, 'external_url': 'https://grafana-echo.istio-system:8443', 'health_check_url': '', 'internal_url': 'https://grafana-echo.istio-system:8443', 'is_core': False}, 'istio': {'component_status': {'components': [], 'enabled': True}, 'gateway_api_classes': [], 'gateway_api_classes_label_selector': '', 'istio_api_enabled': True, 'istio_identity_domain': '', 'istiod_polling_interval_seconds': 20, 'validation_change_detection_enabled': True, 'validation_reconcile_interval': '1m'}, 'perses': {'auth': {'insecure_skip_verify': False, 'oauth2': {'audience': '', 'auth_style': 'header', 'client_id': '', 'client_secret': '', 'scopes': [], 'token_url': ''}, 'password': '', 'type': 'none', 'use_kiali_token': False, 'username': ''}, 'dashboards': [{'name': 'Istio Service Dashboard', 'variables': {'datasource': 'var-datasource', 'namespace': 'var-namespace', 'service': 'var-service', 'version': 'var-version'}}, {'name': 'Istio Workload Dashboard', 'variables': {'datasource': 'var-datasource', 'namespace': 'var-namespace', 'version': 'var-version', 'workload': 'var-workload'}}, {'name': 'Istio Mesh Dashboard'}, {'name': 'Istio Control Plane Dashboard'}, {'name': 'Istio Performance Dashboard'}, {'name': 'Istio Wasm Extension Dashboard'}], 'enabled': False, 'external_url': '', 'health_check_url': '', 'internal_url': '', 'is_core': False, 'project': 'istio', 'url_format': ''}, 'prometheus': {'auth': {'insecure_skip_verify': False, 'oauth2': {'audience': '', 'auth_style': 'header', 'client_id': 'test-prometheus-client', 'client_secret': 'inline-prometheus-secret', 'scopes': [], 'token_url': 'https://idp.example.com/token'}, 'password': '', 'token': '', 'type': 'oauth2', 'use_kiali_token': False, 'username': ''}, 'cache_duration': 7, 'cache_enabled': True, 'cache_expiration': 300, 'custom_headers': {}, 'enabled': True, 'health_check_url': '', 'is_core': True, 'query_scope': {}, 'thanos_proxy': {'enabled': False, 'retention_period': '7d', 'scrape_interval': '30s'}, 'url': 'http://prometheus.istio-system:9090'}, 'tracing': {'auth': {'cert_file': '', 'insecure_skip_verify': False, 'key_file': '', 'oauth2': {'audience': '', 'auth_style': 'header', 'client_id': '', 'client_secret': '', 'scopes': [], 'token_url': ''}, 'password': '', 'token': '', 'type': 'none', 'use_kiali_token': False, 'username': ''}, 'custom_headers': {}, 'disable_version_check': False, 'enabled': False, 'external_url': '', 'grpc_port': 9095, 'health_check_url': '', 'internal_url': 'http://tracing.istio-system:16685/jaeger', 'is_core': False, 'namespace_selector': True, 'provider': 'jaeger', 'query_scope': {}, 'query_timeout': 5, 'tempo_config': {'cache_capacity': 200, 'cache_enabled': True, 'datasource_uid': '', 'name': '', 'namespace': '', 'org_id': '', 'tenant': '', 'url_format': 'grafana'}, 'use_grpc': True, 'use_waypoint_name': False, 'whitelist_istio_system': ['jaeger-query', 'istio-ingressgateway']}}, 'health_config': {'compute': {'duration': '5m', 'refresh_interval': '3m', 'timeout': '10m'}, 'rate': []}, 'identity': {'cert_file': '/kiali-cert/tls.crt', 'private_key_file': '/kiali-cert/tls.key'}, 'installation_tag': '', 'istio_labels': {'app_label_name': '', 'version_label_name': ''}, 'kiali_feature_flags': {'authz': {'require_namespace_get': False}, 'clustering': {'enable_exec_provider': False}, 'custom_workload_types': [], 'disabled_features': [], 'istio_annotation_action': True, 'istio_injection_action': True, 'istio_upgrade_action': False, 'ui_defaults': {'graph': {'find_options': [{'auto_select': False, 'description': 'Find: slow edges (> 1s)', 'expression': 'rt > 1000'}, {'auto_select': False, 'description': 'Find: unhealthy nodes', 'expression': '! healthy'}, {'auto_select': False, 'description': 'Find: unknown nodes', 'expression': 'name = unknown'}, {'auto_select': False, 'description': 'Find: nodes with the 2 top rankings', 'expression': 'rank <= 2'}], 'hide_options': [{'auto_select': False, 'description': 'Hide: healthy nodes', 'expression': 'healthy'}, {'auto_select': False, 'description': 'Hide: unknown nodes', 'expression': 'name = unknown'}, {'auto_select': False, 'description': 'Hide: nodes ranked lower than the 2 top rankings', 'expression': 'rank > 2'}], 'settings': {'animation': 'point'}, 'traffic': {'ambient': 'total', 'grpc': 'requests', 'http': 'requests', 'tcp': 'sent'}}, 'i18n': {'show_selector': True}, 'list': {'include_health': True, 'include_istio_resources': True, 'include_validations': True, 'show_include_toggles': False}, 'mesh': {'find_options': [{'description': 'Find: unhealthy nodes', 'expression': '! healthy'}], 'hide_options': [{'description': 'Hide: healthy nodes', 'expression': 'healthy'}]}, 'metrics_inbound': {'aggregations': []}, 'metrics_outbound': {'aggregations': []}, 'metrics_per_refresh': '1m', 'namespaces': [], 'refresh_interval': '1m', 'tracing': {'limit': 100}}, 'validations': {'ignore': ['KIA1301'], 'skip_wildcard_gateway_hosts': False}}, 'kiali_internal': {}, 'kubernetes_config': {'burst': 200, 'cache_duration': 300, 'cache_token_namespace_duration': 10, 'cluster_name': '', 'excluded_workloads': ['CronJob', 'DeploymentConfig', 'Job', 'ReplicationController'], 'qps': 175}, 'login_token': {'expiration_seconds': 86400, 'signing_key': 'secret:kiali-signing-key:key'}, 'server': {'address': '', 'audit_log': True, 'cors_allow_all': False, 'gzip_enabled': True, 'observability': {'metrics': {'enabled': True, 'health_status': {'enabled': False, 'max_consecutive_na': 3}, 'port': 9090}, 'tracing': {'collector_type': 'otel', 'collector_url': 'jaeger-collector.istio-system:4318', 'enabled': False, 'otel': {'ca_name': '', 'protocol': 'http', 'skip_verify': False, 'tls_enabled': False}, 'sampling_rate': 0.5}}, 'port': 20001, 'profiler': {'enabled': False}, 'require_auth': False, 'web_fqdn': '', 'web_history_mode': 'browser', 'web_port': '', 'web_root': '/', 'web_schema': '', 'write_timeout': '60s'}, 'version': 'default'}"
+}
+
+TASK [Get Kiali Operator Pod] **************************************************
+ok: [localhost]
+
+TASK [Get Kiali Pod] ***********************************************************
+ok: [localhost]
+
+TASK [Get Kiali Deployment] ****************************************************
+ok: [localhost]
+
+TASK [Get Kiali Service] *******************************************************
+ok: [localhost]
+
+TASK [Get Kiali Route] *********************************************************
+ok: [localhost]
+
+TASK [Get Kiali Ingress] *******************************************************
+skipping: [localhost]
+
+TASK [Determine the Kiali Route URL on OpenShift] ******************************
+ok: [localhost]
+
+TASK [Determine the Kiali URL on minikube] *************************************
+skipping: [localhost]
+
+TASK [Determine the Kiali URL on kind] *****************************************
+skipping: [localhost]
+
+TASK [Assert Kiali Pod(s) are Running] *****************************************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Assert Kiali Pod is Running on the correct Namespace] ********************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Wait for Kiali Deployment rollout to complete] ***************************
+ok: [localhost]
+
+TASK [Asserting that Kiali Pod(s) are running and ready] ***********************
+ok: [localhost]
+
+TASK [Debug pod readiness snapshot (for diagnostics)] **************************
+ok: [localhost] => {
+    "msg": [
+        "Kiali pod names: ['kiali-5c8d985967-n8gh6']",
+        "Kiali pod phases: ['Running']",
+        "Kiali container readiness: [[{'name': 'kiali', 'state': {'running': {'startedAt': '2026-12-22T11:50:58Z'}}, 'lastState': {}, 'ready': True, 'restartCount': 0, 'image': 'quay.io/kiali/kiali:latest', 'imageID': 'quay.io/kiali/kiali@sha256:78d536ce38b61b762453903952cc64e4ef4e14606c398bc738455fa83430927d', 'containerID': 'cri-o://5eb6888b7aea55b66be350e4e1c85570e60d65f3ee3d504e05878206ac24d3a4', 'started': True, 'allocatedResources': {'cpu': '10m', 'memory': '64Mi'}, 'resources': {'limits': {'memory': '1Gi'}, 'requests': {'cpu': '10m', 'memory': '64Mi'}}, 'volumeMounts': [{'name': 'kiali-configuration', 'mountPath': '/kiali-configuration'}, {'name': 'kiali-cert', 'mountPath': '/kiali-cert'}, {'name': 'kiali-secret', 'mountPath': '/kiali-secret'}, {'name': 'kiali-cabundle', 'mountPath': '/kiali-cabundle'}, {'name': 'login-token-signing-key', 'mountPath': '/kiali-override-secrets/login-token-signing-key', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}, {'name': 'kiali-multi-cluster-secret', 'mountPath': '/kiali-remote-cluster-secrets/kiali-multi-cluster-secret', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}, {'name': 'kube-api-access-kzwl8', 'mountPath': '/var/run/secrets/kubernetes.io/serviceaccount', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}], 'user': {'linux': {'uid': 1000660000, 'gid': 0, 'supplementalGroups': [0, 1000660000]}}}]]"
+    ]
+}
+
+TASK [Wait for Kiali to be running and accepting requests] *********************
+ok: [localhost]
+
+TASK [Assert initial Kiali pod has NO chat-ai secret volumes (inline keys used)] ***
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified initial pod has no chat-ai secret volumes (inline keys are used)"
+}
+
+TASK [Assert initial Kiali pod has NO prometheus-oauth2 secret volumes (inline secret used)] ***
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified initial pod has no prometheus-oauth2 secret volumes (inline secret is used)"
+}
+
+TASK [Assert Kiali ConfigMap has inline chat AI keys (not secret references)] ***
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified ConfigMap has inline chat AI keys (provider=inline-enabled-provider-key, model=inline-enabled-model-key)"
+}
+
+TASK [Create external auth rotation test resources] ****************************
+changed: [localhost]
+
+TASK [Wait for grafana-echo deployment to become ready] ************************
+ok: [localhost]
+
+TASK [Prepare updated Kiali CR with secret-based Grafana auth and ChatAI keys] ***
+ok: [localhost]
+
+TASK [Change Kiali CR with new Kiali CR] ***************************************
+--- before
++++ after
+@@ -1,7 +1,67 @@
+ {
+     "metadata": {
+-        "generation": 1,
++        "generation": 2,
+         "managedFields": [
++            {
++                "apiVersion": "kiali.io/v1alpha1",
++                "fieldsType": "FieldsV1",
++                "fieldsV1": {
++                    "f:metadata": {
++                        "f:finalizers": {
++                            ".": {},
++                            "v:\"kiali.io/finalizer\"": {}
++                        }
++                    }
++                },
++                "manager": "ansible-operator",
++                "operation": "Update",
++                "time": "2026-12-22T11:50:40Z"
++            },
++            {
++                "apiVersion": "kiali.io/v1alpha1",
++                "fieldsType": "FieldsV1",
++                "fieldsV1": {
++                    "f:status": {
++                        "f:deployment": {
++                            ".": {},
++                            "f:instanceName": {},
++                            "f:namespace": {},
++                            "f:remoteClusterResourcesOnly": {}
++                        },
++                        "f:environment": {
++                            ".": {},
++                            "f:isOpenshift": {},
++                            "f:kubernetesVersion": {},
++                            "f:openshiftVersion": {},
++                            "f:operatorVersion": {}
++                        },
++                        "f:progress": {
++                            ".": {},
++                            "f:duration": {},
++                            "f:message": {}
++                        },
++                        "f:specVersion": {}
++                    }
++                },
++                "manager": "OpenAPI-Generator",
++                "operation": "Update",
++                "subresource": "status",
++                "time": "2026-12-22T11:51:01Z"
++            },
++            {
++                "apiVersion": "kiali.io/v1alpha1",
++                "fieldsType": "FieldsV1",
++                "fieldsV1": {
++                    "f:status": {
++                        ".": {},
++                        "f:conditions": {}
++                    }
++                },
++                "manager": "ansible-operator",
++                "operation": "Update",
++                "subresource": "status",
++                "time": "2026-12-22T11:51:01Z"
++            },
+             {
+                 "apiVersion": "kiali.io/v1alpha1",
+                 "fieldsType": "FieldsV1",
+@@ -103,7 +163,9 @@
+                                 ".": {},
+                                 "f:auth": {
+                                     ".": {},
++                                    "f:cert_file": {},
+                                     "f:insecure_skip_verify": {},
++                                    "f:key_file": {},
+                                     "f:password": {},
+                                     "f:type": {},
+                                     "f:use_kiali_token": {},
+@@ -172,70 +234,10 @@
+                 },
+                 "manager": "OpenAPI-Generator",
+                 "operation": "Update",
+-                "time": "2026-12-22T11:50:40Z"
+-            },
+-            {
+-                "apiVersion": "kiali.io/v1alpha1",
+-                "fieldsType": "FieldsV1",
+-                "fieldsV1": {
+-                    "f:metadata": {
+-                        "f:finalizers": {
+-                            ".": {},
+-                            "v:\"kiali.io/finalizer\"": {}
+-                        }
+-                    }
+-                },
+-                "manager": "ansible-operator",
+-                "operation": "Update",
+-                "time": "2026-12-22T11:50:40Z"
+-            },
+-            {
+-                "apiVersion": "kiali.io/v1alpha1",
+-                "fieldsType": "FieldsV1",
+-                "fieldsV1": {
+-                    "f:status": {
+-                        "f:deployment": {
+-                            ".": {},
+-                            "f:instanceName": {},
+-                            "f:namespace": {},
+-                            "f:remoteClusterResourcesOnly": {}
+-                        },
+-                        "f:environment": {
+-                            ".": {},
+-                            "f:isOpenshift": {},
+-                            "f:kubernetesVersion": {},
+-                            "f:openshiftVersion": {},
+-                            "f:operatorVersion": {}
+-                        },
+-                        "f:progress": {
+-                            ".": {},
+-                            "f:duration": {},
+-                            "f:message": {}
+-                        },
+-                        "f:specVersion": {}
+-                    }
+-                },
+-                "manager": "OpenAPI-Generator",
+-                "operation": "Update",
+-                "subresource": "status",
+-                "time": "2026-12-22T11:51:01Z"
+-            },
+-            {
+-                "apiVersion": "kiali.io/v1alpha1",
+-                "fieldsType": "FieldsV1",
+-                "fieldsV1": {
+-                    "f:status": {
+-                        ".": {},
+-                        "f:conditions": {}
+-                    }
+-                },
+-                "manager": "ansible-operator",
+-                "operation": "Update",
+-                "subresource": "status",
+-                "time": "2026-12-22T11:51:01Z"
++                "time": "2026-12-22T11:51:25Z"
+             }
+         ],
+-        "resourceVersion": "57665"
++        "resourceVersion": "57777"
+     },
+     "spec": {
+         "ai": {
+@@ -246,17 +248,17 @@
+                         "default_model": "enabled-model",
+                         "enabled": true,
+                         "insecure_skip_verify": false,
+-                        "key": "inline-enabled-provider-key",
++                        "key": "secret:chatai-enabled-provider-key:api-key",
+                         "models": [
+                             {
+                                 "enabled": true,
+-                                "key": "inline-enabled-model-key",
++                                "key": "secret:chatai-enabled-model-key:api-key",
+                                 "model": "gpt-4",
+                                 "name": "enabled-model"
+                             },
+                             {
+                                 "enabled": false,
+-                                "key": "inline-disabled-model-key",
++                                "key": "secret:chatai-disabled-model-key:api-key",
+                                 "model": "gpt-3.5",
+                                 "name": "disabled-model"
+                             }
+@@ -269,11 +271,11 @@
+                         "default_model": "model-under-disabled-provider",
+                         "enabled": false,
+                         "insecure_skip_verify": false,
+-                        "key": "inline-disabled-provider-key",
++                        "key": "secret:chatai-disabled-provider-key:api-key",
+                         "models": [
+                             {
+                                 "enabled": true,
+-                                "key": "inline-model-under-disabled-provider-key",
++                                "key": "secret:chatai-model-disabled-provider-key:api-key",
+                                 "model": "gpt-4-azure",
+                                 "name": "model-under-disabled-provider"
+                             }
+@@ -287,14 +289,16 @@
+         "external_services": {
+             "grafana": {
+                 "auth": {
+-                    "password": "echo-pass1",
+-                    "username": "echo-user1"
++                    "cert_file": "secret:grafana-client-cert:tls.crt",
++                    "key_file": "secret:grafana-client-key:tls.key",
++                    "password": "secret:grafana-password:value",
++                    "username": "secret:grafana-username:value"
+                 }
+             },
+             "prometheus": {
+                 "auth": {
+                     "oauth2": {
+-                        "client_secret": "inline-prometheus-secret"
++                        "client_secret": "secret:prometheus-oauth2-creds:client_secret"
+                     }
+                 }
+             }
+
+changed: [localhost]
+
+TASK [Wait for Kiali CR changes to take effect] ********************************
+FAILED - RETRYING: [localhost]: Wait for Kiali CR changes to take effect (360 retries left).
+FAILED - RETRYING: [localhost]: Wait for Kiali CR changes to take effect (359 retries left).
+FAILED - RETRYING: [localhost]: Wait for Kiali CR changes to take effect (358 retries left).
+FAILED - RETRYING: [localhost]: Wait for Kiali CR changes to take effect (357 retries left).
+ok: [localhost]
+
+TASK [Wait for Kiali Deployment rollout to complete] ***************************
+FAILED - RETRYING: [localhost]: Wait for Kiali Deployment rollout to complete (360 retries left).
+ok: [localhost]
+
+TASK [Asserting that Kiali Pod(s) are running and ready] ***********************
+ok: [localhost]
+
+TASK [Debug pod readiness snapshot (for diagnostics)] **************************
+ok: [localhost] => {
+    "msg": [
+        "Kiali pod names: ['kiali-65c5994ccf-5p2h4']",
+        "Kiali pod phases: ['Running']",
+        "Kiali container readiness: [[{'name': 'kiali', 'state': {'running': {'startedAt': '2026-12-22T11:51:46Z'}}, 'lastState': {}, 'ready': True, 'restartCount': 0, 'image': 'quay.io/kiali/kiali:latest', 'imageID': 'quay.io/kiali/kiali@sha256:78d536ce38b61b762453903952cc64e4ef4e14606c398bc738455fa83430927d', 'containerID': 'cri-o://7bbcff232afe58af6006c427add965ef644729ad7889f958d9fad525fb18270d', 'started': True, 'allocatedResources': {'cpu': '10m', 'memory': '64Mi'}, 'resources': {'limits': {'memory': '1Gi'}, 'requests': {'cpu': '10m', 'memory': '64Mi'}}, 'volumeMounts': [{'name': 'kiali-configuration', 'mountPath': '/kiali-configuration'}, {'name': 'kiali-cert', 'mountPath': '/kiali-cert'}, {'name': 'kiali-secret', 'mountPath': '/kiali-secret'}, {'name': 'kiali-cabundle', 'mountPath': '/kiali-cabundle'}, {'name': 'chat-ai-model-enabled-provider-enabled-model', 'mountPath': '/kiali-override-secrets/chat-ai-model-enabled-provider-enabled-model', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}, {'name': 'chat-ai-provider-enabled-provider', 'mountPath': '/kiali-override-secrets/chat-ai-provider-enabled-provider', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}, {'name': 'grafana-cert', 'mountPath': '/kiali-override-secrets/grafana-cert', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}, {'name': 'grafana-key', 'mountPath': '/kiali-override-secrets/grafana-key', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}, {'name': 'grafana-password', 'mountPath': '/kiali-override-secrets/grafana-password', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}, {'name': 'grafana-username', 'mountPath': '/kiali-override-secrets/grafana-username', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}, {'name': 'login-token-signing-key', 'mountPath': '/kiali-override-secrets/login-token-signing-key', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}, {'name': 'prometheus-oauth2-client-secret', 'mountPath': '/kiali-override-secrets/prometheus-oauth2-client-secret', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}, {'name': 'kiali-multi-cluster-secret', 'mountPath': '/kiali-remote-cluster-secrets/kiali-multi-cluster-secret', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}, {'name': 'kube-api-access-4hb6b', 'mountPath': '/var/run/secrets/kubernetes.io/serviceaccount', 'readOnly': True, 'recursiveReadOnly': 'Disabled'}], 'user': {'linux': {'uid': 1000660000, 'gid': 0, 'supplementalGroups': [0, 1000660000]}}}]]"
+    ]
+}
+
+TASK [Wait for Kiali to be running and accepting requests] *********************
+ok: [localhost]
+
+TASK [include_tasks] ***********************************************************
+included: /tmp/molecule/operator/molecule/external-auth-rotation-test/../common/cluster-info.yml for localhost
+
+TASK [Get information about the cluster] ***************************************
+ok: [localhost]
+
+TASK [Determine the cluster type] **********************************************
+ok: [localhost]
+
+TASK [Get Kiali CR if present] *************************************************
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+ok: [localhost] => {
+    "msg": "Present Kiali CR: {'apiVersion': 'kiali.io/v1alpha1', 'kind': 'Kiali', 'metadata': {'creationTimestamp': '2026-12-22T11:50:40Z', 'finalizers': ['kiali.io/finalizer'], 'generation': 2, 'managedFields': [{'apiVersion': 'kiali.io/v1alpha1', 'fieldsType': 'FieldsV1', 'fieldsV1': {'f:metadata': {'f:finalizers': {'.': {}, 'v:\"kiali.io/finalizer\"': {}}}}, 'manager': 'ansible-operator', 'operation': 'Update', 'time': '2026-12-22T11:50:40Z'}, {'apiVersion': 'kiali.io/v1alpha1', 'fieldsType': 'FieldsV1', 'fieldsV1': {'f:spec': {'.': {}, 'f:ai': {'.': {}, 'f:chat': {'.': {}, 'f:default_provider': {}, 'f:enabled': {}, 'f:max_tool_iterations': {}, 'f:providers': {}}, 'f:enabled': {}, 'f:metrics': {}}, 'f:auth': {'.': {}, 'f:strategy': {}}, 'f:deployment': {'.': {}, 'f:cluster_wide_access': {}, 'f:image_digest': {}, 'f:image_name': {}, 'f:image_pull_policy': {}, 'f:image_version': {}, 'f:ingress': {'.': {}, 'f:class_name': {}, 'f:enabled': {}}, 'f:instance_name': {}, 'f:logger': {'.': {}, 'f:log_format': {}, 'f:log_level': {}, 'f:log_prometheus_queries': {}, 'f:sampler_rate': {}, 'f:time_field_format': {}}, 'f:namespace': {}, 'f:probes': {'.': {}, 'f:liveness': {'.': {}, 'f:initial_delay_seconds': {}, 'f:period_seconds': {}}, 'f:readiness': {'.': {}, 'f:initial_delay_seconds': {}, 'f:period_seconds': {}}, 'f:startup': {'.': {}, 'f:failure_threshold': {}, 'f:initial_delay_seconds': {}, 'f:period_seconds': {}}}, 'f:remote_cluster_resources_only': {}, 'f:replicas': {}, 'f:secret_name': {}, 'f:service_type': {}, 'f:view_only_mode': {}}, 'f:external_services': {'.': {}, 'f:custom_dashboards': {'.': {}, 'f:discovery_auto_threshold': {}, 'f:discovery_enabled': {}, 'f:enabled': {}, 'f:is_core': {}, 'f:namespace_label': {}, 'f:prometheus': {'.': {}, 'f:auth': {'.': {}, 'f:cert_file': {}, 'f:insecure_skip_verify': {}, 'f:key_file': {}, 'f:password': {}, 'f:token': {}, 'f:type': {}, 'f:use_kiali_token': {}, 'f:username': {}}, 'f:cache_duration': {}, 'f:cache_enabled': {}, 'f:cache_expiration': {}, 'f:is_core': {}}}, 'f:grafana': {'.': {}, 'f:auth': {'.': {}, 'f:cert_file': {}, 'f:insecure_skip_verify': {}, 'f:key_file': {}, 'f:password': {}, 'f:type': {}, 'f:use_kiali_token': {}, 'f:username': {}}, 'f:dashboards': {}, 'f:enabled': {}, 'f:external_url': {}, 'f:internal_url': {}, 'f:is_core': {}}, 'f:perses': {'.': {}, 'f:enabled': {}, 'f:is_core': {}, 'f:project': {}, 'f:url_format': {}}, 'f:prometheus': {'.': {}, 'f:auth': {'.': {}, 'f:insecure_skip_verify': {}, 'f:oauth2': {'.': {}, 'f:auth_style': {}, 'f:client_id': {}, 'f:client_secret': {}, 'f:token_url': {}}, 'f:type': {}, 'f:use_kiali_token': {}}, 'f:cache_duration': {}, 'f:cache_enabled': {}, 'f:cache_expiration': {}, 'f:enabled': {}, 'f:is_core': {}}, 'f:tracing': {'.': {}, 'f:auth': {'.': {}, 'f:cert_file': {}, 'f:insecure_skip_verify': {}, 'f:key_file': {}, 'f:password': {}, 'f:token': {}, 'f:type': {}, 'f:use_kiali_token': {}, 'f:username': {}}, 'f:disable_version_check': {}, 'f:enabled': {}, 'f:grpc_port': {}, 'f:is_core': {}, 'f:namespace_selector': {}, 'f:provider': {}, 'f:query_timeout': {}, 'f:use_grpc': {}, 'f:use_waypoint_name': {}}}, 'f:version': {}}}, 'manager': 'OpenAPI-Generator', 'operation': 'Update', 'time': '2026-12-22T11:51:25Z'}, {'apiVersion': 'kiali.io/v1alpha1', 'fieldsType': 'FieldsV1', 'fieldsV1': {'f:status': {'f:deployment': {'.': {}, 'f:instanceName': {}, 'f:namespace': {}, 'f:remoteClusterResourcesOnly': {}}, 'f:environment': {'.': {}, 'f:isOpenshift': {}, 'f:kubernetesVersion': {}, 'f:openshiftVersion': {}, 'f:operatorVersion': {}}, 'f:progress': {'.': {}, 'f:duration': {}, 'f:message': {}}, 'f:specVersion': {}}}, 'manager': 'OpenAPI-Generator', 'operation': 'Update', 'subresource': 'status', 'time': '2026-12-22T11:51:45Z'}, {'apiVersion': 'kiali.io/v1alpha1', 'fieldsType': 'FieldsV1', 'fieldsV1': {'f:status': {'.': {}, 'f:conditions': {}}}, 'manager': 'ansible-operator', 'operation': 'Update', 'subresource': 'status', 'time': '2026-12-22T11:51:46Z'}], 'name': 'kiali', 'namespace': 'kiali-operator', 'resourceVersion': '57903', 'uid': 'ecdad1e3-24cb-4d83-8f55-a4495ea115f9'}, 'spec': {'ai': {'chat': {'default_provider': 'enabled-provider', 'enabled': True, 'max_tool_iterations': 5, 'providers': [{'config': 'default', 'default_model': 'enabled-model', 'enabled': True, 'insecure_skip_verify': False, 'key': 'secret:chatai-enabled-provider-key:api-key', 'models': [{'enabled': True, 'key': 'secret:chatai-enabled-model-key:api-key', 'model': 'gpt-4', 'name': 'enabled-model'}, {'enabled': False, 'key': 'secret:chatai-disabled-model-key:api-key', 'model': 'gpt-3.5', 'name': 'disabled-model'}], 'name': 'enabled-provider', 'type': 'openai'}, {'config': 'azure', 'default_model': 'model-under-disabled-provider', 'enabled': False, 'insecure_skip_verify': False, 'key': 'secret:chatai-disabled-provider-key:api-key', 'models': [{'enabled': True, 'key': 'secret:chatai-model-disabled-provider-key:api-key', 'model': 'gpt-4-azure', 'name': 'model-under-disabled-provider'}], 'name': 'disabled-provider', 'type': 'openai'}]}, 'enabled': True, 'metrics': False}, 'auth': {'strategy': 'anonymous'}, 'deployment': {'cluster_wide_access': True, 'image_digest': '', 'image_name': 'quay.io/kiali/kiali', 'image_pull_policy': 'Always', 'image_version': 'latest', 'ingress': {'class_name': 'nginx', 'enabled': True}, 'instance_name': 'kiali', 'logger': {'log_format': 'text', 'log_level': 'debug', 'log_prometheus_queries': False, 'sampler_rate': '1', 'time_field_format': '2006-01-02T15:04:05Z07:00'}, 'namespace': 'istio-system', 'probes': {'liveness': {'initial_delay_seconds': 1, 'period_seconds': 1}, 'readiness': {'initial_delay_seconds': 1, 'period_seconds': 1}, 'startup': {'failure_threshold': 60, 'initial_delay_seconds': 1, 'period_seconds': 1}}, 'remote_cluster_resources_only': False, 'replicas': 1, 'secret_name': 'kiali', 'service_type': 'NodePort', 'view_only_mode': False}, 'external_services': {'custom_dashboards': {'discovery_auto_threshold': 10, 'discovery_enabled': 'auto', 'enabled': True, 'is_core': False, 'namespace_label': 'namespace', 'prometheus': {'auth': {'cert_file': '', 'insecure_skip_verify': False, 'key_file': '', 'password': '', 'token': '', 'type': 'none', 'use_kiali_token': False, 'username': ''}, 'cache_duration': 7, 'cache_enabled': True, 'cache_expiration': 300, 'is_core': True}}, 'grafana': {'auth': {'cert_file': 'secret:grafana-client-cert:tls.crt', 'insecure_skip_verify': False, 'key_file': 'secret:grafana-client-key:tls.key', 'password': 'secret:grafana-password:value', 'type': 'basic', 'use_kiali_token': False, 'username': 'secret:grafana-username:value'}, 'dashboards': [{'name': 'Istio Service Dashboard', 'variables': {'app': '', 'datasource': '', 'namespace': 'istio-system', 'service': '', 'version': '', 'workload': ''}}], 'enabled': True, 'external_url': 'https://grafana-echo.istio-system:8443', 'internal_url': 'https://grafana-echo.istio-system:8443', 'is_core': False}, 'perses': {'enabled': False, 'is_core': False, 'project': 'istio', 'url_format': ''}, 'prometheus': {'auth': {'insecure_skip_verify': False, 'oauth2': {'auth_style': 'header', 'client_id': 'test-prometheus-client', 'client_secret': 'secret:prometheus-oauth2-creds:client_secret', 'token_url': 'https://idp.example.com/token'}, 'type': 'oauth2', 'use_kiali_token': False}, 'cache_duration': 7, 'cache_enabled': True, 'cache_expiration': 300, 'enabled': True, 'is_core': True}, 'tracing': {'auth': {'cert_file': '', 'insecure_skip_verify': False, 'key_file': '', 'password': '', 'token': '', 'type': 'none', 'use_kiali_token': False, 'username': ''}, 'disable_version_check': False, 'enabled': False, 'grpc_port': 9095, 'is_core': False, 'namespace_selector': True, 'provider': 'jaeger', 'query_timeout': 5, 'use_grpc': True, 'use_waypoint_name': False}}, 'version': 'default'}, 'status': {'conditions': [{'ansibleResult': {'changed': 11, 'completion': '2026-12-22T11:51:45.859341+00:00', 'failures': 0, 'ok': 96, 'skipped': 81}, 'lastTransitionTime': '2026-12-22T11:50:40Z', 'message': 'Awaiting next reconciliation', 'reason': 'Successful', 'status': 'True', 'type': 'Running'}, {'lastTransitionTime': '2026-12-22T11:51:46Z', 'message': 'Last reconciliation succeeded', 'reason': 'Successful', 'status': 'True', 'type': 'Successful'}, {'lastTransitionTime': '2026-12-22T11:51:01Z', 'message': '', 'reason': '', 'status': 'False', 'type': 'Failure'}], 'deployment': {'instanceName': 'kiali', 'namespace': 'istio-system', 'remoteClusterResourcesOnly': False}, 'environment': {'isOpenshift': True, 'kubernetesVersion': '1.35.5', 'openshiftVersion': '4.22.1', 'operatorVersion': 'v2.37.0-SNAPSHOT'}, 'progress': {'duration': '0:00:19', 'message': '7. Finished all resource creation'}, 'specVersion': 'default'}}"
+}
+
+TASK [Get Kiali Configmap] *****************************************************
+ok: [localhost]
+
+TASK [Format Configmap] ********************************************************
+ok: [localhost]
+
+TASK [debug] *******************************************************************
+ok: [localhost] => {
+    "msg": "Present Kiali ConfigMap: {'additional_display_details': [{'annotation': 'kiali.io/api-spec', 'icon_annotation': 'kiali.io/api-type', 'title': 'API Documentation'}], 'ai': {'chat': {'allowed_users': [], 'default_provider': 'enabled-provider', 'enabled': True, 'max_tool_iterations': 5, 'providers': [{'config': 'default', 'default_model': 'enabled-model', 'enabled': True, 'insecure_skip_verify': False, 'key': 'secret:chatai-enabled-provider-key:api-key', 'models': [{'enabled': True, 'key': 'secret:chatai-enabled-model-key:api-key', 'model': 'gpt-4', 'name': 'enabled-model'}, {'enabled': False, 'key': 'secret:chatai-disabled-model-key:api-key', 'model': 'gpt-3.5', 'name': 'disabled-model'}], 'name': 'enabled-provider', 'type': 'openai'}, {'config': 'azure', 'default_model': 'model-under-disabled-provider', 'enabled': False, 'insecure_skip_verify': False, 'key': 'secret:chatai-disabled-provider-key:api-key', 'models': [{'enabled': True, 'key': 'secret:chatai-model-disabled-provider-key:api-key', 'model': 'gpt-4-azure', 'name': 'model-under-disabled-provider'}], 'name': 'disabled-provider', 'type': 'openai'}], 'store_config': {'enabled': True, 'inactivity_timeout': '30m', 'max_cache_memory_mb': 1024, 'reduce_threshold': 15, 'reduce_with_ai': False}, 'tools': {}}, 'consumption': {'allowed_users_dashboard': [], 'budgets': [], 'prices_config_map': ''}, 'enabled': True, 'metrics': False}, 'auth': {'openid': {'additional_request_params': {}, 'allowed_domains': [], 'api_proxy': '', 'api_proxy_ca_data': '', 'api_token': 'id_token', 'authentication_timeout': 300, 'authorization_endpoint': '', 'client_id': '', 'disable_rbac': False, 'discovery_override': {'authorization_endpoint': '', 'end_session_endpoint': '', 'jwks_uri': '', 'token_endpoint': '', 'userinfo_endpoint': ''}, 'http_proxy': '', 'https_proxy': '', 'insecure_skip_verify_tls': False, 'issuer_uri': '', 'post_logout_redirect_uri': '', 'scopes': ['openid', 'profile', 'email'], 'username_claim': 'sub'}, 'openshift': {'impersonation': {'allowed_groups': [], 'allowed_users': [], 'enabled': False}, 'insecure_skip_verify_tls': False}, 'strategy': 'anonymous'}, 'clustering': {'autodetect_secrets': {'enabled': True, 'label': 'kiali.io/multiCluster=true'}, 'clusters': [], 'enable_exec_provider': False, 'ignore_home_cluster': False, 'kiali_urls': []}, 'custom_dashboards': [], 'deployment': {'additional_pod_containers_yaml': [], 'additional_pod_init_containers_yaml': [], 'affinity': {'node': {}, 'pod': {}, 'pod_anti': {}}, 'cluster_wide_access': True, 'configmap_annotations': {}, 'custom_envs': [], 'custom_secrets': [], 'discovery_selectors': {}, 'dns': {'config': {}, 'policy': ''}, 'extra_labels': {}, 'host_aliases': [], 'hpa': {'api_version': 'autoscaling/v2', 'spec': {}}, 'image_digest': '', 'image_name': 'quay.io/kiali/kiali', 'image_pull_policy': 'Always', 'image_pull_secrets': [], 'image_version': 'latest', 'ingress': {'additional_labels': {}, 'class_name': 'nginx', 'enabled': True}, 'instance_name': 'kiali', 'logger': {'log_format': 'text', 'log_level': 'debug', 'log_prometheus_queries': False, 'sampler_rate': '1', 'time_field_format': '2006-01-02T15:04:05Z07:00'}, 'namespace': 'istio-system', 'network_policy': {'enabled': True}, 'node_selector': {}, 'pod_annotations': {'proxy.istio.io/config': '{ \"holdApplicationUntilProxyStarts\": true }'}, 'pod_disruption_budget': {'api_version': 'policy/v1', 'spec': {}}, 'pod_labels': {}, 'priority_class_name': '', 'probes': {'liveness': {'initial_delay_seconds': 1, 'period_seconds': 1}, 'readiness': {'initial_delay_seconds': 1, 'period_seconds': 1}, 'startup': {'failure_threshold': 60, 'initial_delay_seconds': 1, 'period_seconds': 1}}, 'remote_cluster_resources_only': False, 'replicas': 1, 'resources': {'limits': {'memory': '1Gi'}, 'requests': {'cpu': '10m', 'memory': '64Mi'}}, 'secret_name': 'kiali', 'security_context': {}, 'service_annotations': {}, 'service_labels': {}, 'service_type': 'NodePort', 'strategy': {}, 'tls_config': {'cipher_suites': [], 'max_version': '', 'min_version': '', 'source': 'auto'}, 'tolerations': [], 'topology_spread_constraints': [], 'version_label': 'master', 'view_only_mode': False}, 'extensions': [], 'external_services': {'custom_dashboards': {'discovery_auto_threshold': 10, 'discovery_enabled': 'auto', 'enabled': True, 'is_core': False, 'namespace_label': 'namespace', 'prometheus': {'auth': {'cert_file': '', 'insecure_skip_verify': False, 'key_file': '', 'oauth2': {'audience': '', 'auth_style': 'header', 'client_id': '', 'client_secret': '', 'scopes': [], 'token_url': ''}, 'password': '', 'token': '', 'type': 'none', 'use_kiali_token': False, 'username': ''}, 'cache_duration': 7, 'cache_enabled': True, 'cache_expiration': 300, 'custom_headers': {}, 'health_check_url': '', 'is_core': True, 'query_scope': {}, 'thanos_proxy': {'enabled': False, 'retention_period': '7d', 'scrape_interval': '30s'}, 'url': ''}}, 'grafana': {'auth': {'cert_file': 'secret:grafana-client-cert:tls.crt', 'insecure_skip_verify': False, 'key_file': 'secret:grafana-client-key:tls.key', 'oauth2': {'audience': '', 'auth_style': 'header', 'client_id': '', 'client_secret': '', 'scopes': [], 'token_url': ''}, 'password': 'secret:grafana-password:value', 'token': '', 'type': 'basic', 'use_kiali_token': False, 'username': 'secret:grafana-username:value'}, 'dashboards': [{'name': 'Istio Service Dashboard', 'variables': {'app': '', 'datasource': '', 'namespace': 'istio-system', 'service': '', 'version': '', 'workload': ''}}], 'datasource_uid': '', 'enabled': True, 'external_url': 'https://grafana-echo.istio-system:8443', 'health_check_url': '', 'internal_url': 'https://grafana-echo.istio-system:8443', 'is_core': False}, 'istio': {'component_status': {'components': [], 'enabled': True}, 'gateway_api_classes': [], 'gateway_api_classes_label_selector': '', 'istio_api_enabled': True, 'istio_identity_domain': '', 'istiod_polling_interval_seconds': 20, 'validation_change_detection_enabled': True, 'validation_reconcile_interval': '1m'}, 'perses': {'auth': {'insecure_skip_verify': False, 'oauth2': {'audience': '', 'auth_style': 'header', 'client_id': '', 'client_secret': '', 'scopes': [], 'token_url': ''}, 'password': '', 'type': 'none', 'use_kiali_token': False, 'username': ''}, 'dashboards': [{'name': 'Istio Service Dashboard', 'variables': {'datasource': 'var-datasource', 'namespace': 'var-namespace', 'service': 'var-service', 'version': 'var-version'}}, {'name': 'Istio Workload Dashboard', 'variables': {'datasource': 'var-datasource', 'namespace': 'var-namespace', 'version': 'var-version', 'workload': 'var-workload'}}, {'name': 'Istio Mesh Dashboard'}, {'name': 'Istio Control Plane Dashboard'}, {'name': 'Istio Performance Dashboard'}, {'name': 'Istio Wasm Extension Dashboard'}], 'enabled': False, 'external_url': '', 'health_check_url': '', 'internal_url': '', 'is_core': False, 'project': 'istio', 'url_format': ''}, 'prometheus': {'auth': {'insecure_skip_verify': False, 'oauth2': {'audience': '', 'auth_style': 'header', 'client_id': 'test-prometheus-client', 'client_secret': 'secret:prometheus-oauth2-creds:client_secret', 'scopes': [], 'token_url': 'https://idp.example.com/token'}, 'password': '', 'token': '', 'type': 'oauth2', 'use_kiali_token': False, 'username': ''}, 'cache_duration': 7, 'cache_enabled': True, 'cache_expiration': 300, 'custom_headers': {}, 'enabled': True, 'health_check_url': '', 'is_core': True, 'query_scope': {}, 'thanos_proxy': {'enabled': False, 'retention_period': '7d', 'scrape_interval': '30s'}, 'url': 'http://prometheus.istio-system:9090'}, 'tracing': {'auth': {'cert_file': '', 'insecure_skip_verify': False, 'key_file': '', 'oauth2': {'audience': '', 'auth_style': 'header', 'client_id': '', 'client_secret': '', 'scopes': [], 'token_url': ''}, 'password': '', 'token': '', 'type': 'none', 'use_kiali_token': False, 'username': ''}, 'custom_headers': {}, 'disable_version_check': False, 'enabled': False, 'external_url': '', 'grpc_port': 9095, 'health_check_url': '', 'internal_url': 'http://tracing.istio-system:16685/jaeger', 'is_core': False, 'namespace_selector': True, 'provider': 'jaeger', 'query_scope': {}, 'query_timeout': 5, 'tempo_config': {'cache_capacity': 200, 'cache_enabled': True, 'datasource_uid': '', 'name': '', 'namespace': '', 'org_id': '', 'tenant': '', 'url_format': 'grafana'}, 'use_grpc': True, 'use_waypoint_name': False, 'whitelist_istio_system': ['jaeger-query', 'istio-ingressgateway']}}, 'health_config': {'compute': {'duration': '5m', 'refresh_interval': '3m', 'timeout': '10m'}, 'rate': []}, 'identity': {'cert_file': '/kiali-cert/tls.crt', 'private_key_file': '/kiali-cert/tls.key'}, 'installation_tag': '', 'istio_labels': {'app_label_name': '', 'version_label_name': ''}, 'kiali_feature_flags': {'authz': {'require_namespace_get': False}, 'clustering': {'enable_exec_provider': False}, 'custom_workload_types': [], 'disabled_features': [], 'istio_annotation_action': True, 'istio_injection_action': True, 'istio_upgrade_action': False, 'ui_defaults': {'graph': {'find_options': [{'auto_select': False, 'description': 'Find: slow edges (> 1s)', 'expression': 'rt > 1000'}, {'auto_select': False, 'description': 'Find: unhealthy nodes', 'expression': '! healthy'}, {'auto_select': False, 'description': 'Find: unknown nodes', 'expression': 'name = unknown'}, {'auto_select': False, 'description': 'Find: nodes with the 2 top rankings', 'expression': 'rank <= 2'}], 'hide_options': [{'auto_select': False, 'description': 'Hide: healthy nodes', 'expression': 'healthy'}, {'auto_select': False, 'description': 'Hide: unknown nodes', 'expression': 'name = unknown'}, {'auto_select': False, 'description': 'Hide: nodes ranked lower than the 2 top rankings', 'expression': 'rank > 2'}], 'settings': {'animation': 'point'}, 'traffic': {'ambient': 'total', 'grpc': 'requests', 'http': 'requests', 'tcp': 'sent'}}, 'i18n': {'show_selector': True}, 'list': {'include_health': True, 'include_istio_resources': True, 'include_validations': True, 'show_include_toggles': False}, 'mesh': {'find_options': [{'description': 'Find: unhealthy nodes', 'expression': '! healthy'}], 'hide_options': [{'description': 'Hide: healthy nodes', 'expression': 'healthy'}]}, 'metrics_inbound': {'aggregations': []}, 'metrics_outbound': {'aggregations': []}, 'metrics_per_refresh': '1m', 'namespaces': [], 'refresh_interval': '1m', 'tracing': {'limit': 100}}, 'validations': {'ignore': ['KIA1301'], 'skip_wildcard_gateway_hosts': False}}, 'kiali_internal': {}, 'kubernetes_config': {'burst': 200, 'cache_duration': 300, 'cache_token_namespace_duration': 10, 'cluster_name': '', 'excluded_workloads': ['CronJob', 'DeploymentConfig', 'Job', 'ReplicationController'], 'qps': 175}, 'login_token': {'expiration_seconds': 86400, 'signing_key': 'secret:kiali-signing-key:key'}, 'server': {'address': '', 'audit_log': True, 'cors_allow_all': False, 'gzip_enabled': True, 'observability': {'metrics': {'enabled': True, 'health_status': {'enabled': False, 'max_consecutive_na': 3}, 'port': 9090}, 'tracing': {'collector_type': 'otel', 'collector_url': 'jaeger-collector.istio-system:4318', 'enabled': False, 'otel': {'ca_name': '', 'protocol': 'http', 'skip_verify': False, 'tls_enabled': False}, 'sampling_rate': 0.5}}, 'port': 20001, 'profiler': {'enabled': False}, 'require_auth': False, 'web_fqdn': '', 'web_history_mode': 'browser', 'web_port': '', 'web_root': '/', 'web_schema': '', 'write_timeout': '60s'}, 'version': 'default'}"
+}
+
+TASK [Get Kiali Operator Pod] **************************************************
+ok: [localhost]
+
+TASK [Get Kiali Pod] ***********************************************************
+ok: [localhost]
+
+TASK [Get Kiali Deployment] ****************************************************
+ok: [localhost]
+
+TASK [Get Kiali Service] *******************************************************
+ok: [localhost]
+
+TASK [Get Kiali Route] *********************************************************
+ok: [localhost]
+
+TASK [Get Kiali Ingress] *******************************************************
+skipping: [localhost]
+
+TASK [Determine the Kiali Route URL on OpenShift] ******************************
+ok: [localhost]
+
+TASK [Determine the Kiali URL on minikube] *************************************
+skipping: [localhost]
+
+TASK [Determine the Kiali URL on kind] *****************************************
+skipping: [localhost]
+
+TASK [Assert Kiali pod has all grafana secret volumes and mounts] **************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified all grafana secret volumes and mounts are present"
+}
+
+TASK [Assert Kiali pod has prometheus-oauth2-client-secret volume and mount] ***
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified prometheus oauth2 client_secret volume and mount are present"
+}
+
+TASK [Assert Kiali pod has enabled ChatAI provider key secret volume and mount] ***
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified enabled ChatAI provider key secret volume and mount are correctly configured"
+}
+
+TASK [Assert Kiali pod has enabled ChatAI model key secret volume and mount] ***
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified enabled ChatAI model key secret volume and mount are correctly configured"
+}
+
+TASK [Assert Kiali pod does NOT have disabled model secret (disabled-model)] ***
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified disabled-model secret is correctly NOT mounted"
+}
+
+TASK [Assert Kiali pod does NOT have disabled provider secret (disabled-provider)] ***
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified disabled-provider secret is correctly NOT mounted"
+}
+
+TASK [Assert Kiali pod does NOT have model secret under disabled provider] *****
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified model secret under disabled provider is correctly NOT mounted"
+}
+
+TASK [Compute expected Basic auth headers] *************************************
+ok: [localhost]
+
+TASK [Get grafana-echo pod for log inspection (pre-rotation)] ******************
+ok: [localhost]
+
+TASK [Trigger Kiali to call Grafana endpoint (pre-rotation)] *******************
+ok: [localhost]
+
+TASK [Fetch and verify echo service logs (pre-rotation)] ***********************
+ok: [localhost]
+
+TASK [Verify pre-rotation credentials were used by Kiali] **********************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified Kiali used echo-user1:echo-pass1 credentials and the initial client certificate before rotation"
+}
+
+TASK [Record Kiali restart/pod info before test] *******************************
+ok: [localhost]
+
+TASK [set_fact] ****************************************************************
+ok: [localhost]
+
+TASK [Rotate external basic auth credentials (username -> echo-user2)] *********
+--- before
++++ after
+@@ -1,6 +1,6 @@
+ {
+     "data": {
+-        "value": "ZWNoby11c2VyMQ=="
++        "value": "ZWNoby11c2VyMg=="
+     },
+     "metadata": {
+         "managedFields": [
+@@ -16,9 +16,9 @@
+                 },
+                 "manager": "OpenAPI-Generator",
+                 "operation": "Update",
+-                "time": "2026-12-22T11:51:09Z"
++                "time": "2026-12-22T11:52:01Z"
+             }
+         ],
+-        "resourceVersion": "57694"
++        "resourceVersion": "57949"
+     }
+ }
+
+changed: [localhost]
+
+TASK [Rotate external basic auth credentials (password -> echo-pass2)] *********
+--- before
++++ after
+@@ -1,6 +1,6 @@
+ {
+     "data": {
+-        "value": "ZWNoby1wYXNzMQ=="
++        "value": "ZWNoby1wYXNzMg=="
+     },
+     "metadata": {
+         "managedFields": [
+@@ -16,9 +16,9 @@
+                 },
+                 "manager": "OpenAPI-Generator",
+                 "operation": "Update",
+-                "time": "2026-12-22T11:51:09Z"
++                "time": "2026-12-22T11:52:01Z"
+             }
+         ],
+-        "resourceVersion": "57696"
++        "resourceVersion": "57953"
+     }
+ }
+
+changed: [localhost]
+
+TASK [Rotate Grafana client certificate (new CN)] ******************************
+--- before
++++ after
+@@ -1,6 +1,6 @@
+ {
+     "data": {
+-        "tls.crt": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURBRENDQWVpZ0F3SUJBZ0lVQ053OW9yaDRSWGd0eDZqeXgxZENnQVhjdW5Nd0RRWUpLb1pJaHZjTkFRRUwKQlFBd0ZURVRNQkVHQTFVRUF3d0tWR1Z6ZEVOQkxVOXNaREFlRncweU5qRXlNRFF5TURReU5ERmFGdzB6TmpFeQpNREV5TURReU5ERmFNQnN4R1RBWEJnTlZCQU1NRUd0cFlXeHBMV05zYVdWdWRDMXZiR1F3Z2dFaU1BMEdDU3FHClNJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUROT21NZlJpaHFYY1F6dVZKenhqYVBrS2tJZEJ0bmhlaXYKdmtBYTR3clNvUXROZTh4WDhTZW9CbW5CbEZRU3E5eWRtdExZc0p0UzdlUHVWdmpITFRScFNuc1dSaVM3MG0yZwpmQmRnWXAyeVJob0Zyc0E1Smt6T0JGSElvaDBGMnNHeHdseXVOYmtpN1JNTzNhZXh2SDhlNHFjb3pSdmVjcW1JCmdGZDgxVmJTZ1Q1WGd5b1FRakpvNTNraHc1Y1c5V0R4bnJ6dVR2a3lNSTRkR25FUW9UQW1UbG1HODFrSGZKN28KdkNPVkJxUll0QWxHRXdGUFVqd1JiT2NBd3YwbG5wcHFuYWtDTWtXVCtWdTVpeVNzR01PY3QxV3l5MlB2NC9HbgpMMjhHaDBjOGhoNnFNTUoyMlhwQzBHWWNNNzhDM3pEZ3R6UDkzYUppRGtFZHQ1TmdnR241QWdNQkFBR2pRakJBCk1CMEdBMVVkRGdRV0JCUTlERFRrVlg0Tmd5NEdKYXZDdFdnVVp2R1hmekFmQmdOVkhTTUVHREFXZ0JUM2xjWDAKYUl5RmNEa0ZoZGN3L2IyOGFmOXA1ekFOQmdrcWhraUc5dzBCQVFzRkFBT0NBUUVBa2gwUkNNSjBERkw5WG95VQpZekZuWHNFSC9SbVVyc1JYMEZEUEprOS82NURLSnprRjF4Mmlva1VRUU1EUHhIN3dnQVFLZ0ZKWG8xUXhlSGZNCjNFMkZNMEhlK0JJYUxGU050aGdvcjhCdUEzS0VqM0hBb2IrU0RpUGNaYkNXbURaSGtZMzJKYklDTlpJUHJ6aHkKdnVwN29NaGU3VkV5QVpIZGU4MHoyMHE5b2h3bzRvRzAwZTJSNTRaZzNRVjdSMjZ0cEFGUWxXNjA0dFBzV201NgppZU5UNE9qbDdhSVp6cldIZzJzZGk4c0hmaWZrL3c1Ykw1NXRrUFlkSWROcFRkeEx6OUQ3UFFWeXNEMjQ2RnpZCk1EZHgxOExFamVvY2pmdmJpNXlBbVVRaVNncHlCWFJ6YnY0c2daSU9mVlhrQ0g3WU8vTFZQdkxDWnRlQ0lhYy8KdFdmclJRPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
++        "tls.crt": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURBRENDQWVpZ0F3SUJBZ0lVRHBXeTJFNGo1bzkzWHhFOFRMWUlKVFZ3MUdNd0RRWUpLb1pJaHZjTkFRRUwKQlFBd0ZURVRNQkVHQTFVRUF3d0tWR1Z6ZEVOQkxVNWxkekFlRncweU5qRXlNRFF5TURReU5ERmFGdzB6TmpFeQpNREV5TURReU5ERmFNQnN4R1RBWEJnTlZCQU1NRUd0cFlXeHBMV05zYVdWdWRDMXVaWGN3Z2dFaU1BMEdDU3FHClNJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUURQaDVRbHJDSkpWU0xPcERmbHRRem00S1RHZDF4Nkc2K0wKcEhrRVlsMm5ib0t5QzF1K29HaVloYm5VSWIxOHpGUmRzT0R6WTEzZ3BqUDhSVCswVlVxVjM3Sy9kOFNXQmZuaApvd09tZ1FCdlBJRTJ0Ujljb0xIaEdRZ2RtVU9YMGVZdEJjUDhsbmZSV2dlc0lMWTk5T1RvSm1WOGpqdUN4Ym9FCkNCdkNzQXlYT2xkY3Z1bEs0VTVFS20yVEozZHJBaTNMVU1UTWp4RnVZOEJkYmlQRGl5bWhYa0dkZ2VkRU5Nc3AKcFRibVZjNGtXRzBjWUNjaGtUQ2tiMkozS0s5ZkJjRFRmd0srTGJycG9yQUwyOHZWbXVaNW9TejMySGozWFluYQpJRC80ck51bDhoaUVpVGhuRW5mUDY0cXJPcVkrZTB3RG55anNBL2VtV0YrclB3RVozRW1kQWdNQkFBR2pRakJBCk1CMEdBMVVkRGdRV0JCU0xRdVdVUjBnSjF5eE8xd1JwL1ZML0tOTERHVEFmQmdOVkhTTUVHREFXZ0JTZWk4MjcKYjdqelAvUnl6NE1EbTI2SGVRQU5sREFOQmdrcWhraUc5dzBCQVFzRkFBT0NBUUVBcU1nNTZ0ZElCOWJLbzNaSQo4V0pRNjY1a0kyVHkxTXVSN2kyQlB3MlhVT1hzaXRSdGxrME9CQXZKZkFuRFNJVzh0WTB6WFBwSGJ5UmFjTERKCkdZVDE4ZVBFaVlBU25DRUNJN1Y2QkZuNDRvRFQvVEdHWXNGOTB1c2R1a0xacFAzZ0NaY2h1YVpBQWcrRms3OHAKQ2xqQ25XVitFTmMwZDRod2ExbE5EbEhPYTZlZU40UUJzMlY2NWZuR3NmR1dvdmVYSGQwa1hTa24xRXlrSHo0NwpyMWJ1QmNtTGc4NVgxb21UdzVFcVl4SnN3VHNHZ3lldWFRaE1DV1JsSHhGT3ZaR2RNQS9wemdlYU9ENUNQcmNqCjVYbWt0cVh2YTVrYmkrbVFIQ3NSQm1EUkM4VWVEdHFtenhQTnNCS0dXaU5ZODB6Y0dGMkpvRDdsR3lQOU9LRkUKcjNxdXJ3PT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQ=="
+     },
+     "metadata": {
+         "managedFields": [
+@@ -16,9 +16,9 @@
+                 },
+                 "manager": "OpenAPI-Generator",
+                 "operation": "Update",
+-                "time": "2026-12-22T11:51:09Z"
++                "time": "2026-12-22T11:52:02Z"
+             }
+         ],
+-        "resourceVersion": "57699"
++        "resourceVersion": "57955"
+     }
+ }
+
+changed: [localhost]
+
+TASK [Rotate Grafana client private key] ***************************************
+--- before
++++ after
+@@ -1,6 +1,6 @@
+ {
+     "data": {
+-        "tls.key": "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2Z0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktnd2dnU2tBZ0VBQW9JQkFRRE5PbU1mUmlocVhjUXoKdVZKenhqYVBrS2tJZEJ0bmhlaXZ2a0FhNHdyU29RdE5lOHhYOFNlb0JtbkJsRlFTcTl5ZG10TFlzSnRTN2VQdQpWdmpITFRScFNuc1dSaVM3MG0yZ2ZCZGdZcDJ5UmhvRnJzQTVKa3pPQkZISW9oMEYyc0d4d2x5dU5ia2k3Uk1PCjNhZXh2SDhlNHFjb3pSdmVjcW1JZ0ZkODFWYlNnVDVYZ3lvUVFqSm81M2todzVjVzlXRHhucnp1VHZreU1JNGQKR25FUW9UQW1UbG1HODFrSGZKN292Q09WQnFSWXRBbEdFd0ZQVWp3UmJPY0F3djBsbnBwcW5ha0NNa1dUK1Z1NQppeVNzR01PY3QxV3l5MlB2NC9HbkwyOEdoMGM4aGg2cU1NSjIyWHBDMEdZY003OEMzekRndHpQOTNhSmlEa0VkCnQ1TmdnR241QWdNQkFBRUNnZ0VBQ24rUW40SnV3ZFl2R2JoQ3RBSnhPeEhhMjhCWXdJaDBtVHpodVo1Z3FOcXQKSWRjUjRuUEhKQXpEN3krZngxNjhSK0dxSklTUVJZTSsxQ3ZseVFhU2RrcGxsb09iRUhLWXdndG5CTHEydDI1bgptVi9SbkhyTmxnSlpqcXBnVXJMWWtyZlBGdWhQb3E0KytkVXo1Vjh2bjR4WG9ib3dVVVpMVHR6RjNQQnE0eFM2Ci93VzJIeWwzSlJ3bGlQQU42M3luUi9HUEFEcm9wMVVIbHd5RUxGYWl3WWZkSWVib3pDbUpsOVA5YWh3REg3b3MKZDdtRW5kY2hJaTN1d0F6T3JKME5vRmpvKytDVE40bmdaT2tRNjVrQlB1VERnOVltZEtvRmFScjdEL1U4L3ZVeApDL0hNOTRIeGhtS0lWZ2ZNd21GSEtCL0pMT0pobmhIYWNIWStiZzdkR3dLQmdRRHExQm43THV3OHlhQm9DRTRWCmdSYkRNZ2IxS3RINzhLREJQRUlrcCttK2NXN2cvV2YxQUdhcVlaODBkdWNKNGlNL3RwRm8weVlMREd5cWZNWE8KNkpwSVpiaFpEK01wdU9mVHJrU0o5QkVLK3NsNVRiT0NrK3c3aC93M3VFdk5jYzlnRkNRNTh4SzJNbmRsaEJpMwo3Rk9uTTJjb0IranA0eHlYTGNqd3BNWmNEd0tCZ1FEZnV4bXVMdno1dldyN3ljN0ljZmx2eFkrd3VBQzRnMHRqCkNUdFNWbzZwQkc2UEN5QXo4L2hPd2l2L0x4Nk4vMzhFdjRBSzJLcEQ3dmM3TGpzMDdReXpwM2NpNk9tQTMyQXcKTlFLVWFCWURQcktKRTlVb0h5K2ozS2pwNFZ0Y0pocUNlc3k5aitMd3lVb1lWbXkvKzNqbkpuYXpYbjFlVVQ2RgpPTVE1dHNkeGR3S0JnUUNoYU83KzEyN3NEWThqVXVvUkgrejhlSXVOdzBRWWozcC91Q0tpdllRT01qd0xqRU1ECmhhWUw0UlFrWk1KRDZkdGV0T2ZZREtLdW4zaWw2eU93Si9POFphYkVHUWFFckNNMVBpakFSakhjd1NyeEpUYUoKUDVIMkRXK1JBUzJoWm1RclgwelRSRUFOV2p6MVcwbitTZ1BwL293ZVdPbUFzbW41aERBRk1NMWpnd0tCZ1FDUgpoaDJhRXE0eHMyZFhCMWtkUUNWQzhub1lORmNqclNMbjlDVkYxVTlOMkxnaEN0ZVRjMmxic1NqMC95MGNwOGR5Cnl5ejU0UncrdTd6TUhiSWRKdU5RSitseUo1VmFZZkVxNmhBWGYreHhoK0tSRHZsaTg0WUZTNDRETXJZK0pmcXcKVERmSVJVTVQ0NW55WXFTeDYxd2szZnZ2aDlKNyt0Unp5d3kzalpBRTJRS0JnRVRYNU9QNlZPVWhtUlRGdjVjOQorN2JicU82YU1QQVNxYU85OHR6b2NsNTBxZE1Vc2dmMnVBWVRWSXJQL3NNQkRDVXdOSjB4NUlEQ0c4cFN5VmFGClowWjRscVNpNlkzRlIzVkNJMm96YTdrSEpBZmMxK3BxR3ZTVEFLMWRWdXIyR1Y2VkJSUjFFdzBmeDFURGx3RU8Ka2RqakdpKzhxMHBQaC9nVHdzenB4VVZnCi0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K"
++        "tls.key": "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRFBoNVFsckNKSlZTTE8KcERmbHRRem00S1RHZDF4Nkc2K0xwSGtFWWwybmJvS3lDMXUrb0dpWWhiblVJYjE4ekZSZHNPRHpZMTNncGpQOApSVCswVlVxVjM3Sy9kOFNXQmZuaG93T21nUUJ2UElFMnRSOWNvTEhoR1FnZG1VT1gwZVl0QmNQOGxuZlJXZ2VzCklMWTk5T1RvSm1WOGpqdUN4Ym9FQ0J2Q3NBeVhPbGRjdnVsSzRVNUVLbTJUSjNkckFpM0xVTVRNanhGdVk4QmQKYmlQRGl5bWhYa0dkZ2VkRU5Nc3BwVGJtVmM0a1dHMGNZQ2Noa1RDa2IySjNLSzlmQmNEVGZ3SytMYnJwb3JBTAoyOHZWbXVaNW9TejMySGozWFluYUlELzRyTnVsOGhpRWlUaG5FbmZQNjRxck9xWStlMHdEbnlqc0EvZW1XRityClB3RVozRW1kQWdNQkFBRUNnZjg5RzlUSG5XZys4My81aGxLVS9uYy9ERitXNUJaZWt5TExFbCtCSDdJbzN2L0sKVDM3YUUvaDhlSW0vcVhzTDhiVjhsZHkyZ3lvYUJBUHdhbk81bnE4akNVcnIrRUhVUmFMdElPMmZiS2hTTnczVgpZUGlJVlgzdFdZZ3Y0N3pPNFNWMUhISTNtNTZPYUwrT1ViazUvYTRBY2Nad2hQalQ2dnZFdTYyUEYyWUhJVnJZCjlmdE1qSFhvbER4L1A3NkNWcmp6eklSK3ppZ0FhZ1RGOXMwSGNadndncmhPSVdWc2hqd2ZoQWFPeFZVcTdFTFcKQkdEOXJsOVhCRDdJSjRkTG5wZFgrUXlEZy9SRUw3eUZ2WFlwWEtrb1FHUkpMb24yMloxOEpXVFJuaTkvdWhLZQppRlI4aWdNcEJKRG9RRzhqZnY1emVwZzBVMWQvcTlUaTYzYS9ZaXNDZ1lFQStUMWphVFJHNCtRYkRqYVNWbUNnCitmeHJqSzlSQ205REZReXFoSHZESWR5a0pRODcwbVFpa0pVT1BOTlZlaHNzc0VRTERaRitVaDRYYUFyOURYc1QKZjNoU0pSMzhPc1BLbTEzSU1FY1dmVHZRMlB0bTVpVVBRZzEvc05Wb0YzY21VcmU4eHczTGM0K2JEYU1GQ1FPZAovZ3U3VnRTWU04UjAwN1BsQUFoVnoxc0NnWUVBMVNpU3QzQ1lQRVphL2RFeUgvYlNGU2VFMWFFWERyNTJ6S09nCk5pQisySjdkT25KcVFTTjJYeUxlL0o4aEVBWk9JNzZFVUY4RzhxRXdpUERiSytZOWpYNEVSMWoxUjhGN3g0OWsKZDZJWUpGdGdsNjM4VG9GSE4vcVZ5TENRS2NRNEFJM3FGSmUveDNIYWpxcUo5R2FNOHFldElTejNwT3FJMUh3OQp2eE9rVkdjQ2dZQTdKd2lxOVU5RjB1Tmc4aTYwOVdYL0xwdFAzbVA3ZUFDUnhGbkw2NXVhTThWNVRpNUNkcVdGCmJ2cmNFTVFlb01od1pSWENlSjlrV2VQd08zdG5jYWhrL21kd2k3ZExNeUNvMHc4cDloVXVUNzMzWVdOQWg5Y2gKTkJiMEh4SC9UN1gydDhqRDdWQTE4d1UzclZNS21xTXFvaG9xTjNhUUFyWS9jRmlQTTJzNk5RS0JnUURWSEJWagpWU3kreGxCZWh2SW9SdXBPd0Ezc1QzdnYvN2hpYkF6WFVMSEEvVU9ORmFycHFQekZyT1ZuaCtqVVRwbDgzeE1HCkQ1dXdwRHNVRGtueG4rVldPdkVvSytZK2NWREJlYmttYW1iY29vYjEzcnJyK2hBc0JWb1BKWWRjV3BMcTZ2ZG0KMHppbnZFcVliQ1EwdHZxZjk4Zjk3U2xDTmtIS3Z0UTAzdnhpYlFLQmdCVVRKZVJPNlNIaUk4TGJEeTBqM3NwMAo2UXRnSzU5OXVwVXRSTmdQbnJTY2pRSzN2SU5aMHl0b0trbzdxMVh2cWN6QmtwSmNidThTcEJiVHBxeFJkN3BoCitFUWNIamQyR1drUDFtdTd0bFJLZ1A2UE12L2E4Q0docFNTdWxGcUVkZ0RnRmtVZTdtYTFlWVlRSkw4Z2NicWQKMWNsVkdUMm1vZWJlQXhhZEJpc1kKLS0tLS1FTkQgUFJJVkFURSBLRVktLS0tLQ=="
+     },
+     "metadata": {
+         "managedFields": [
+@@ -16,9 +16,9 @@
+                 },
+                 "manager": "OpenAPI-Generator",
+                 "operation": "Update",
+-                "time": "2026-12-22T11:51:09Z"
++                "time": "2026-12-22T11:52:02Z"
+             }
+         ],
+-        "resourceVersion": "57700"
++        "resourceVersion": "57957"
+     }
+ }
+
+changed: [localhost]
+
+TASK [Rotate Grafana client CA trusted by the echo server] *********************
+--- before
++++ after
+@@ -1,6 +1,6 @@
+ {
+     "data": {
+-        "ca.crt": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUM2akNDQWRLZ0F3SUJBZ0lVZFlNYlJuTllZYWxNelJOcnEyYzY5K2R6dDBBd0RRWUpLb1pJaHZjTkFRRUwKQlFBd0ZURVRNQkVHQTFVRUF3d0tWR1Z6ZEVOQkxVOXNaREFlRncweU5qRXlNRFF5TURReU5ERmFGdzB6TmpFeQpNREV5TURReU5ERmFNQlV4RXpBUkJnTlZCQU1NQ2xSbGMzUkRRUzFQYkdRd2dnRWlNQTBHQ1NxR1NJYjNEUUVCCkFRVUFBNElCRHdBd2dnRUtBb0lCQVFDM0JDVlJuQ1pOYXk5WFZibVNOQ0c4WkRWWW9WYTNETG53ckprb0pGRy8KNFpNUFNoc1V4ZDh6SXc3NTByMWtzNHlqY0JFNFJtOThqZGkySFVlK1FoU2pNNmxaY3EyWE15a0lpMmRzM2ZYTgpZSHdKUGtOU1BLVjVnV2FvUDc3RmtJeXNvZXp3bXk3Q0lNRDUzV1o1MXlNTW00ZHhCWnZ2ZlF6c1lPZHlxbVBHCmtLWHoxQUFwRlBCa1VEL2ZHbjB4TURpZUJycWtYMDI0Tkhjdk8xeEtBSXVhZVcxNG1uc2FlZDQrUmEvWWpjUWYKNVV6WTk0Q0FKREhzcysvd3IxQlpjREVzZ0tjSnpHKzMva0NSWHJoWlU1TGc4ZGc4TCsvUmlkTUpXbXBwS1pyeQp3UTk1WW5CT2xiZjJ0ajNZWk5hVEZPNk85eXZGSHQ1OExEblNoYVpXNVkyL0FnTUJBQUdqTWpBd01CMEdBMVVkCkRnUVdCQlQzbGNYMGFJeUZjRGtGaGRjdy9iMjhhZjlwNXpBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUEwR0NTcUcKU0liM0RRRUJDd1VBQTRJQkFRQXlxWmZXNkM2RTQ3N25TOXVBcUdEVWN1SW1OcXFOZi9XZ1hQSjVxNHEwem42awppOS9LRmJCVmUzcWpQVnY1eTVLTVQ4TnU1SzBydUFJakR2RXhvSzB5S01uRC9odjEvWlR1Mmw3R3E4QlBBNlFLCndsTmVFdnRONjJZZXA5ek05WUxFb052RU1xYUtzbEdzaS9ic1llaTZkWHdDWG9SdWo1TEtsUGlsRWFUbDZ3ZjkKQ0J3bW9sbC9ieVR5MVBnT3VtQjBHOEJYRnU5a2xHTVBLRjhrakJXUTdSQVpISURMbTM2ZkxxL0dpM0JsR3NoSgowSnByQ1N4dXpRdVNJbWFMRmdpSUNzbUtRdjZQNk5wN1FSNmJuZTlTY0FJQktGNHdpTE83cWdnZGFKall0Y2NlClpJcm9xNjkyYTd6bzdhcnEzM1RRaldlMmZWRnozdVN5MXdaQnYrVXAKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
++        "ca.crt": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUM2akNDQWRLZ0F3SUJBZ0lVQW9GWnphSFBtZkNXSU1mSlU2OWxjYWFwYkxNd0RRWUpLb1pJaHZjTkFRRUwKQlFBd0ZURVRNQkVHQTFVRUF3d0tWR1Z6ZEVOQkxVNWxkekFlRncweU5qRXlNRFF5TURReU5ERmFGdzB6TmpFeQpNREV5TURReU5ERmFNQlV4RXpBUkJnTlZCQU1NQ2xSbGMzUkRRUzFPWlhjd2dnRWlNQTBHQ1NxR1NJYjNEUUVCCkFRVUFBNElCRHdBd2dnRUtBb0lCQVFEZkN0OE9sQzkwYm9WbEJXdmNVb1l6MlRuRUozRUowQkdkM3ZpWkhoczcKY1VnSzJ0VXNqc1lMeDlJM3pFRURhb1A1SWZkejNKWURTem9lWTRaazlma0ZVRFIzbWZxeTd0aDJyeFZsVnNUegpFSGJVTFh4N3FKMENXUjZXMDV1b01jWi9YMlQyTHUxd1ZBcUhHYStaekw0Ymo3QVVlcUNjeXBUWGhObUZIakIvCk4wd2FCR0JRcldqQ2puc2pyWnJBWDVWRURiYnZqeVB3ZWpXZm5LMk0wems5Tm9PRDFaRTQwc1ladDl0a3NnRmkKRVJJcGFFcCtaQW4yTmN1YUwxRTR0c1ZBU2s2eThDVmdvMkdWdGs3dTlORG5BOVRkclBSMlNnNFdOZm9nMXJWTApnU1BCbnp2aE8vZDZrUnFnNmZZWFI5MG5RZHR2Q3BVSkV2RjE1OFEzM0dicEFnTUJBQUdqTWpBd01CMEdBMVVkCkRnUVdCQlNlaTgyN2I3anpQL1J5ejRNRG0yNkhlUUFObERBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUEwR0NTcUcKU0liM0RRRUJDd1VBQTRJQkFRQmpaUmkrK1lYMzBEV2N1aWhSTGx5Q0p0QUtlWlpFK3h2ZGEva01NOUVHOGxURQo2blFYNWNKWXNUSy9MTnNqZzdHUWpacG95OHUrNCtzN0JNc1ZPak1XQmFNd1FOTnpVMXJyRUV6Mnp1dkZJanVUCmd1NVQ4clRjUDd6YVdqdWsyYkZjU3A5bUFMNmNUUUIwd2VTWWVoeVhaSTFHd0ZGNWRGOTg1UzhrWHY3c1l1S24KOG96V2dkcTRmZlFxWktyTlEzOGlqcE5wcWpOZU9vaUtnbXVVTWVJV25lVWJXOTVjbVVnVGVSM1FSbk9sbWs3LwpPczg2c1ZaMmhpSlRhZ1lJbHp2OCtpaW83cTI2UGtVRm1mVWNiSU5IbWZGY1NERjAzeVZTWkJ0andqL2hDVkxuCnFzdis5WjdwTVJtL3JTdmszcDNkU3JucUpJSUQwZXJWSjl2TURyd00KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQ=="
+     },
+     "metadata": {
+         "managedFields": [
+@@ -16,9 +16,9 @@
+                 },
+                 "manager": "OpenAPI-Generator",
+                 "operation": "Update",
+-                "time": "2026-12-22T11:51:09Z"
++                "time": "2026-12-22T11:52:03Z"
+             }
+         ],
+-        "resourceVersion": "57701"
++        "resourceVersion": "57960"
+     }
+ }
+
+changed: [localhost]
+
+TASK [Rotate Grafana server TLS serving cert/key] ******************************
+--- before
++++ after
+@@ -1,7 +1,7 @@
+ {
+     "data": {
+-        "tls.crt": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURQakNDQWlhZ0F3SUJBZ0lVQTJyNi90WTNYUEVFRldVZVZOLzhNazRCbXNJd0RRWUpLb1pJaHZjTkFRRUwKQlFBd0ZURVRNQkVHQTFVRUF3d0tWR1Z6ZEVOQkxVOXNaREFlRncweU5qRXlNRFF5TURReU5ERmFGdzB6TmpFeQpNREV5TURReU5ERmFNQmN4RlRBVEJnTlZCQU1NREdkeVlXWmhibUV0WldOb2J6Q0NBU0l3RFFZSktvWklodmNOCkFRRUJCUUFEZ2dFUEFEQ0NBUW9DZ2dFQkFMZUZlNmsxWENLSlloVlA5R3g5cFpXS1gvZzNiMlZzSGh6WHB5djcKMTd3SFpYankrUUZJUHpWNHc4YTl3NWRYY3g5ZXRIclh2T1hpQ200NTZXeXlUZDhwTE9IakxvR0t6K3VyWE13KwpaV3BVTmtjeFo0RGZFa05qRXQzb2tsV3hOVnlYd2NvMWJYQmtwUU9RTjRJOHRNbHoyYUppQzRlbzB4WjhrRnhCCmxEME81dXZPT25ZREZzQkVkcjF2VE1KeS9HZ2dsUkg1L2FNWm1kTndHSzJZM0h2RlFQQitoSDgzeGQveUpuWVcKTFFjYVdJTFNYOU96ZWErNExsbzlIb1dsczVxb0Y0RndGWTNlTlRtT0RjUkhlSXNiN044ZnlSemsvdXUzQ2duMApwTEd0QzcxWFlRSWN5YlQ3YSswSWVEN0p5YW05QzdCR3JCREJXZDBxMUFYbHloMENBd0VBQWFPQmd6Q0JnREIrCkJnTlZIUkVFZHpCMWdneG5jbUZtWVc1aExXVmphRytDR1dkeVlXWmhibUV0WldOb2J5NXBjM1JwYnkxemVYTjAKWlcyQ0hXZHlZV1poYm1FdFpXTm9ieTVwYzNScGJ5MXplWE4wWlcwdWMzWmpnaXRuY21GbVlXNWhMV1ZqYUc4dQphWE4wYVc4dGMzbHpkR1Z0TG5OMll5NWpiSFZ6ZEdWeUxteHZZMkZzTUEwR0NTcUdTSWIzRFFFQkN3VUFBNElCCkFRQVFwdkdPWnBGR2NwU241VllpZkZleDFqSnpnS25CWWtHTUZGSmU4aVpoNUF2bzFxM3czdUJ5cjJYQzBDOXoKczdoN2pFTWM5M0FpOGl6a1J0OHE1YmhJOXFkSlUzUXFxcllzRnI2TWx4Yjg0eG1aS3JGUXJoZW9nbFgycEhPdAowVHdwWnd3TE1EOWVScG5zVVo0WFovSU9xaVhsZGEvRkt5WUZXMWFGdDFvdlVTS3YrdExmMTErV0Fma2d0ZFQ1CnJCSGJiSS91UHkrbXduOHlIMzJ6Q2tmR0xTVENnbzVNNndVVDBzakp3TUErNHBQdUFzVmRjOEJlVlVkbVRHT2UKZVcwcXlvR1hXL2hZUWUwNThKL1IwNVhWTDBzMGt0djdaR3JCTW5hM1dXUWJ2ZkIyZWc5aWljbE5xdFBqYXVveAo4ZzlDemxiakpTMCt4bmxQcFN0eU9sYk0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=",
+-        "tls.key": "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2UUlCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktjd2dnU2pBZ0VBQW9JQkFRQzNoWHVwTlZ3aWlXSVYKVC9Sc2ZhV1ZpbC80TjI5bGJCNGMxNmNyKzllOEIyVjQ4dmtCU0Q4MWVNUEd2Y09YVjNNZlhyUjYxN3psNGdwdQpPZWxzc2szZktTemg0eTZCaXMvcnExek1QbVZxVkRaSE1XZUEzeEpEWXhMZDZKSlZzVFZjbDhIS05XMXdaS1VECmtEZUNQTFRKYzltaVlndUhxTk1XZkpCY1FaUTlEdWJyempwMkF4YkFSSGE5YjB6Q2N2eG9JSlVSK2YyakdablQKY0JpdG1OeDd4VUR3Zm9SL044WGY4aVoyRmkwSEdsaUMwbC9UczNtdnVDNWFQUjZGcGJPYXFCZUJjQldOM2pVNQpqZzNFUjNpTEcremZIOGtjNVA3cnR3b0o5S1N4clF1OVYyRUNITW0wKzJ2dENIZyt5Y21wdlF1d1Jxd1F3Vm5kCkt0UUY1Y29kQWdNQkFBRUNnZ0VBRkJoZ01ENDJYcXZDR3pPbTZvTDBSaThoajJtV2lqbXdCRzE5WnlkZytlYi8KYnFLQVdlcHN6WENjcUxSRkUxc21oblFBSkRGZnJ2WmZqbGxMWE4vRi8zUEttb056VWdqK29tb2dYbGI0dmpvRwp1dE5IUFBQRmZxNTl0WXg1WUR1OWJFR2hIU3RZMXBxV3A3dG1HMGlGYlVlcnVETUVoZHJGSG14anJFNXhWU0ZrCmlVMUd5d3BjZEdQcU9PenhPaUZxbkZDTXVsZENOSUZ4V1VnMGhUYTdMQjZGNHkzMkZIL1BTQUpKaFl0ZUFnTGMKL0RxT2tjNS9rYlFXMHJPVkNuS3lEQ1JoM1pRN1UzM1ZnZGpQSHNhcGRWVnpYY0o3ZHUxbnQ4OEhTU3JsNDBVYwp6OGxvN3BwU01wVXBMeGwxK3VKMmtsY3NSWDkrWHo1eFJTbHRaaWcxK3dLQmdRRG5FRkswMlVjRlhGcFBuSWR0CkI5K25XTC9IS2NmSEwwMlJrbW1DM3pPVUllUktJT0JVUnA4K2FBbGlyc3lzMFF2RUlhb0lQRklLZ1ZtUENmVTYKYzJBa3hLRUhsZDRUSG1VZmJJL1VvclkySThkamVqUGNVODNRbkwyQWNzSjNNVE9wUk9kTFYyQzY5VkEzYjZHZgpuSzk2dXBCWEJhdzVMY0ZXOXFyQUN5QkRDd0tCZ1FETFU3RUhiRnNOdXhCbklmdGpUdlg2cDZJck54L2kvdzVBCjcvWWQ4SkxyVWM4Kzl6S0JFSjJVTVVqdGkrSHdPWXV4Y2I2TUdoTVRYS045UlVSWnZ1bHN6QnRjTnpIcmhPQ2QKdGZ2eWVmZnhqS3A2c0c0a3dUWVpTNGVHN285bG5jOU5QSUVRUFBhMlVyaDNVN2ZHWmNsZlVrajlyYVpmMVorRApmUDZSazlmZ2R3S0JnUURqTmMzZVAvbnliNG51MXdEa1dlVzNiVEhINm5Ha2tBTTZyanBLa3FqcGRScERPbWpjCjlrVUkzTXk5MlIweW9xMXJRNThyVWdWcWh4OUY1SWpiM1RBaGQ2alJDTEhESXhSVS9pL0E2Kzg0OVozUFdBOC8KRExsSjlaYnlnK1p0eGxnQ2p0clIzeTRqS2E2amxJWGRxZmwwT1poTnVpcE1YNDNLc2V2ZHhCTUpXUUtCZ0dYKwpib0JGeDRza3VqNngyalBmeVI1YWRzdnMxQTcvV0x3VVkwWnpobytLczBabnBDc0FGYnZmMlRCb0NnZUNKbVAxCnBkc0x2V1BxQll6eWNTMy95WUl0Qk5DR1U0Rk1YNHhkWEt3dXFNUy9oa2tUTmIwME9wb0h2RTFnWUFoZVdEM3IKU3ViRlhoRHBmK1ZEMXAwc05BNmY3VU5ybDFqZGhTM2xScUhxSXRGVEFvR0FBMGxnN2NMZDZHLzF0TDlOdTFJTAo2VXJYQ1IrdnFNcU53VXR4dXFaeTNJMzk4RzgyNGhKcmJUZ0ZGV2JLZkx3Tm5GU2o5YW00b0pkcjJDYjNXcWlxCkppR0lZY0t2V09Td3djYUpqRUhpNGVSV0g5OUEzSkxBSkJ3L3VuSWF6cW9OdnpOUWNQNnk0UXRrTTN0MmVsWDYKRWdSN2FQU2VHa2RtS2J2M0JpT1B4UHc9Ci0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K"
++        "tls.crt": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURQakNDQWlhZ0F3SUJBZ0lVRmV4TXkyNUVvS0dxREFFcUZINXVUdm1zd0RVd0RRWUpLb1pJaHZjTkFRRUwKQlFBd0ZURVRNQkVHQTFVRUF3d0tWR1Z6ZEVOQkxVNWxkekFlRncweU5qRXlNRFF5TURReU5ESmFGdzB6TmpFeQpNREV5TURReU5ESmFNQmN4RlRBVEJnTlZCQU1NREdkeVlXWmhibUV0WldOb2J6Q0NBU0l3RFFZSktvWklodmNOCkFRRUJCUUFEZ2dFUEFEQ0NBUW9DZ2dFQkFMcVBSLy9CaGtGR084WSs0SGlSWWRKUGVLcy9pRTRpUDNudTFoUTcKbEZ0QURzZE5QYlp2QmM1M1RCczF5M2xwZFZsUU03bXZMRzNnWWRSK0hkb1FjNE9xTDhxd0s4cHU1YzRDNFRDMwpkWTRHZEhwcE1KUlFwV1VLNWMrekYzV3JrSzNZYXhCcFU2NndFSUx5RExYUDFYZkFOc0szR081SjM4WXIxM2lSClVYZi9GVDBvTTE5Rkt5bytQaURoaHE0QVlzTmRLTGQrTmJkL0ovWGtuK25DSTk4cFFrNzFtVEtTWHN3U3ZIbHIKcXh1UzlubStWb3BIVmVQWlk0Kzcya2VTVWRETXh5c2JBV01uR08yZVFtM2FjbVI0NnVtWmNvdmJ0ci9IY2c2cQpLZmxVWmcxTHhUQWU5RkZOUzFBU0RsZWlrQU8rYUZMZ0h4TWZySzNHTUlyUXU1Y0NBd0VBQWFPQmd6Q0JnREIrCkJnTlZIUkVFZHpCMWdneG5jbUZtWVc1aExXVmphRytDR1dkeVlXWmhibUV0WldOb2J5NXBjM1JwYnkxemVYTjAKWlcyQ0hXZHlZV1poYm1FdFpXTm9ieTVwYzNScGJ5MXplWE4wWlcwdWMzWmpnaXRuY21GbVlXNWhMV1ZqYUc4dQphWE4wYVc4dGMzbHpkR1Z0TG5OMll5NWpiSFZ6ZEdWeUxteHZZMkZzTUEwR0NTcUdTSWIzRFFFQkN3VUFBNElCCkFRQTBkZkRqM2N2a2p6K011bFBKa1NOSFByMjBFMEJVMXhBK1hOeVhXcXNBSjJGVXVxTjNZcUdtdDB5TjhtVjkKTEJtdjhNd1lpalNTcFA4Vk0xcnBwMkljeTJNNFpUM1h3S2dqdndaT1RnUVNBcmdSNFFseitaTDlCdUJ6UGVVdgpjTlMyd2h0Mlc0MVgrcUc1RW1oM2ZaVXlib09TSGt4dS9aWmpmdUtsbzlkRGE1czlsZ2ZveHhIVmNiRUUzL0l5CkxjamZwZEpiQ2JRSmNNR3RISFc0L20rcmU3aHhHMFMyLzVuTVRVbDhqaFFFZkkzeE5XbERyTG9VVDFYckF6ZXMKZjlzcXg1WkNrOXFtcnlTMlV6aGx4VFc2bzJhZXcxODJlK0lyVjJxZHZhYjBvdjJ6RFN3SVFvYXkrUkxsME9FWApEb2s1elFzcmtUNTFiMFB0N3psZ1d6VTMKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQ==",
++        "tls.key": "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2UUlCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktjd2dnU2pBZ0VBQW9JQkFRQzZqMGYvd1laQlJqdkcKUHVCNGtXSFNUM2lyUDRoT0lqOTU3dFlVTzVSYlFBN0hUVDIyYndYT2Qwd2JOY3Q1YVhWWlVETzVyeXh0NEdIVQpmaDNhRUhPRHFpL0tzQ3ZLYnVYT0F1RXd0M1dPQm5SNmFUQ1VVS1ZsQ3VYUHN4ZDFxNUN0MkdzUWFWT3VzQkNDCjhneTF6OVYzd0RiQ3R4anVTZC9HSzlkNGtWRjMveFU5S0ROZlJTc3FQajRnNFlhdUFHTERYU2kzZmpXM2Z5ZjEKNUovcHdpUGZLVUpPOVpreWtsN01Fcng1YTZzYmt2WjV2bGFLUjFYajJXT1B1OXBIa2xIUXpNY3JHd0ZqSnhqdApua0p0Mm5Ka2VPcnBtWEtMMjdhL3gzSU9xaW41VkdZTlM4VXdIdlJSVFV0UUVnNVhvcEFEdm1oUzRCOFRINnl0CnhqQ0swTHVYQWdNQkFBRUNnZ0VBVTM3NEh1ZnE0Z0VBbExna2QrRzljY2FldjZvMkk1NGhZYjI2czZCOHhDQlYKM081ZGplNS9uMG4yVm9GTG1ZSFJBeEdwck5QUll6WFhJeWIwemxtcGtZYVVVRGRyeWZTN1JtbzBoank5MEx4agoyanVGQWdSY0dlNTRMMjY4czYzL0dVZHdsNDVFWlQwb2pxcXRkSnZac3Zoa3FkNFB1dXAyVERmbi9tNnZreS9qCk11ME8wdm4wK1NqbDUweldaWkJLdEJLeU5IRWp1SnFNS2J2dWVzbmFyZElzOXhxUVlENEZmb3ZpZUROdzI0cysKSEh2Q2dhTzRzank2eWZoQnJEQWdhczFOUk9yUitHNXllVkxCVFlUbmJ4Ly9vNVc4UlRWQkJqUG9lUVVCc0xCMwozQzd3WWRxU2RCb0ErNGJIcUpLV0FKNzQ4elZ0Q0NLY0htY05RYVg1N1FLQmdRRHcxUVN1Y3lqNEFodC9HMFA4Cm5SMnE5TlNhdXM0OE1rck9xbHlMN0RiYjJKQUhMRHhkOUdGS0l1Q1YvaGQySmhQeW9FVzNKUnhyMFltYkkyZVQKV3o2VHIzVVFMMXlRejloN1ZBREVMNEVYSm01Uk9KZ1ZpSkthNjBwanZWaXlzY2FzRXh2SGVRdXdoRFppbDJjRwp0dHdyMEZCdGd5M0N4UGJCaTZTYWRoZ0lpd0tCZ1FER1R6ZjFKUEJiSjhVeE1GVGpJbHRvaGtKYzgvWUFPL2lzCnBLd2I2TEw1eXQzY0ZUaXJ1NjFFU3RxRjI4MTZ1WlFzblh0TldzVlVEY1Q3ODFGTzc0N2o1RXREa0paYnRIdDAKbzFjaCtybGZIZ1BvZm9IY0lrM1ZNaml6MWtUdVUwSzIvYlg5R3lLK3pQNXRRd0dPUnhsUE5FNlZ6RjljZlBHdQpxWnQxeW1idXBRS0JnUUN6Wk5veDRKS1orMmZrRExsZUNPTTZuMWxuVU5PalA0czkydVZKVFZHbi9lOTdpRllIClhxekIvcXp3emU5SUVTRTIwSEJkOW9UdlE0eVBSWlkzeS9ZWEtORzRscThMSitnSUpoRFVFdGJFR2RwL0lmc1gKdno0RnJGTWpiTDRQamlHQnVGSXZDbG5NeVErQjdXblBOSk5aQjdtQmVmK3lYK20zVG4vMGx4ZGI5UUtCZ0UrbAo3YUdtTG10T00rTW51RkJwc2pEdkM2UnR6N1lVWURKbkNVRkVXdTM4enRMZ0t4eStpajdObWFyOXR5KzliWWZsCjBHb25OTzRuZ2FCMy80WW1yVXRXbSt3TkhIYkVySGtTU2FLNklzM1RMbHFveE50M1k2OW5ObUwwZ2tiK1plTTkKVDJUVEMwZDY2ZzFVUmtHd3lMZUpHSzhOb0pkekQxYkpoRWp3L0JxSkFvR0FSWG54RS9MbFpPVW5uSkxNQ21vTgpvWTdHWVlXZUpJZmRjcWNWM1A5cmhhcTlsYWFCN3VFaGpZMStEWWhaUjFyVEd2bmZtMlVUa2F1ZW1yRkNwV3JiCjlZK3V4UGlqV3U0WXBKdlJHVG5heEFXL3EvbjJhaTR2WG53SVMwNW4wL0tzSVN5VnphUjFWeVBtZmtmWWdON0wKcEhzb0wybnY4UEhjd2FxMXBENVF3UVk9Ci0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0="
+     },
+     "metadata": {
+         "managedFields": [
+@@ -18,9 +18,9 @@
+                 },
+                 "manager": "OpenAPI-Generator",
+                 "operation": "Update",
+-                "time": "2026-12-22T11:51:09Z"
++                "time": "2026-12-22T11:52:03Z"
+             }
+         ],
+-        "resourceVersion": "57698"
++        "resourceVersion": "57961"
+     }
+ }
+
+changed: [localhost]
+
+TASK [Rotate Server CA in kiali-cabundle ConfigMap] ****************************
+--- before
++++ after
+@@ -1,6 +1,6 @@
+ {
+     "data": {
+-        "additional-ca-bundle.pem": "-----BEGIN CERTIFICATE-----\nMIIC6jCCAdKgAwIBAgIUdYMbRnNYYalMzRNrq2c69+dzt0AwDQYJKoZIhvcNAQEL\nBQAwFTETMBEGA1UEAwwKVGVzdENBLU9sZDAeFw0yNjEyMDQyMDQyNDFaFw0zNjEy\nMDEyMDQyNDFaMBUxEzARBgNVBAMMClRlc3RDQS1PbGQwggEiMA0GCSqGSIb3DQEB\nAQUAA4IBDwAwggEKAoIBAQC3BCVRnCZNay9XVbmSNCG8ZDVYoVa3DLnwrJkoJFG/\n4ZMPShsUxd8zIw750r1ks4yjcBE4Rm98jdi2HUe+QhSjM6lZcq2XMykIi2ds3fXN\nYHwJPkNSPKV5gWaoP77FkIysoezwmy7CIMD53WZ51yMMm4dxBZvvfQzsYOdyqmPG\nkKXz1AApFPBkUD/fGn0xMDieBrqkX024NHcvO1xKAIuaeW14mnsaed4+Ra/YjcQf\n5UzY94CAJDHss+/wr1BZcDEsgKcJzG+3/kCRXrhZU5Lg8dg8L+/RidMJWmppKZry\nwQ95YnBOlbf2tj3YZNaTFO6O9yvFHt58LDnShaZW5Y2/AgMBAAGjMjAwMB0GA1Ud\nDgQWBBT3lcX0aIyFcDkFhdcw/b28af9p5zAPBgNVHRMBAf8EBTADAQH/MA0GCSqG\nSIb3DQEBCwUAA4IBAQAyqZfW6C6E477nS9uAqGDUcuImNqqNf/WgXPJ5q4q0zn6k\ni9/KFbBVe3qjPVv5y5KMT8Nu5K0ruAIjDvExoK0yKMnD/hv1/ZTu2l7Gq8BPA6QK\nwlNeEvtN62Yep9zM9YLEoNvEMqaKslGsi/bsYei6dXwCXoRuj5LKlPilEaTl6wf9\nCBwmoll/byTy1PgOumB0G8BXFu9klGMPKF8kjBWQ7RAZHIDLm36fLq/Gi3BlGshJ\n0JprCSxuzQuSImaLFgiICsmKQv6P6Np7QR6bne9ScAIBKF4wiLO7qggdaJjYtcce\nZIroq692a7zo7arq33TQjWe2fVFz3uSy1wZBv+Up\n-----END CERTIFICATE-----\n"
++        "additional-ca-bundle.pem": "-----BEGIN CERTIFICATE-----\nMIIC6jCCAdKgAwIBAgIUAoFZzaHPmfCWIMfJU69lcaapbLMwDQYJKoZIhvcNAQEL\nBQAwFTETMBEGA1UEAwwKVGVzdENBLU5ldzAeFw0yNjEyMDQyMDQyNDFaFw0zNjEy\nMDEyMDQyNDFaMBUxEzARBgNVBAMMClRlc3RDQS1OZXcwggEiMA0GCSqGSIb3DQEB\nAQUAA4IBDwAwggEKAoIBAQDfCt8OlC90boVlBWvcUoYz2TnEJ3EJ0BGd3viZHhs7\ncUgK2tUsjsYLx9I3zEEDaoP5Ifdz3JYDSzoeY4Zk9fkFUDR3mfqy7th2rxVlVsTz\nEHbULXx7qJ0CWR6W05uoMcZ/X2T2Lu1wVAqHGa+ZzL4bj7AUeqCcypTXhNmFHjB/\nN0waBGBQrWjCjnsjrZrAX5VEDbbvjyPwejWfnK2M0zk9NoOD1ZE40sYZt9tksgFi\nERIpaEp+ZAn2NcuaL1E4tsVASk6y8CVgo2GVtk7u9NDnA9TdrPR2Sg4WNfog1rVL\ngSPBnzvhO/d6kRqg6fYXR90nQdtvCpUJEvF158Q33GbpAgMBAAGjMjAwMB0GA1Ud\nDgQWBBSei827b7jzP/Ryz4MDm26HeQANlDAPBgNVHRMBAf8EBTADAQH/MA0GCSqG\nSIb3DQEBCwUAA4IBAQBjZRi++YX30DWcuihRLlyCJtAKeZZE+xvda/kMM9EG8lTE\n6nQX5cJYsTK/LNsjg7GQjZpoy8u+4+s7BMsVOjMWBaMwQNNzU1rrEEz2zuvFIjuT\ngu5T8rTcP7zaWjuk2bFcSp9mAL6cTQB0weSYehyXZI1GwFF5dF985S8kXv7sYuKn\n8ozWgdq4ffQqZKrNQ38ijpNpqjNeOoiKgmuUMeIWneUbW95cmUgTeR3QRnOlmk7/\nOs86sVZ2hiJTagYIlzv8+iio7q26PkUFmfUcbINHmfFcSDF03yVSZBtjwj/hCVLn\nqsv+9Z7pMRm/rSvk3p3dSrnqJIID0erVJ9vMDrwM\n-----END CERTIFICATE-----"
+     },
+     "metadata": {
+         "managedFields": [
+@@ -15,9 +15,9 @@
+                 },
+                 "manager": "OpenAPI-Generator",
+                 "operation": "Update",
+-                "time": "2026-12-22T11:51:09Z"
++                "time": "2026-12-22T11:52:03Z"
+             }
+         ],
+-        "resourceVersion": "57702"
++        "resourceVersion": "57963"
+     }
+ }
+
+changed: [localhost]
+
+TASK [Restart grafana-echo deployment to pick up rotated secrets] **************
+--- before
++++ after
+@@ -1,149 +1,7 @@
+ {
+     "metadata": {
+-        "generation": 1,
++        "generation": 2,
+         "managedFields": [
+-            {
+-                "apiVersion": "apps/v1",
+-                "fieldsType": "FieldsV1",
+-                "fieldsV1": {
+-                    "f:metadata": {
+-                        "f:labels": {
+-                            ".": {},
+-                            "f:app": {}
+-                        }
+-                    },
+-                    "f:spec": {
+-                        "f:progressDeadlineSeconds": {},
+-                        "f:replicas": {},
+-                        "f:revisionHistoryLimit": {},
+-                        "f:selector": {},
+-                        "f:strategy": {
+-                            "f:rollingUpdate": {
+-                                ".": {},
+-                                "f:maxSurge": {},
+-                                "f:maxUnavailable": {}
+-                            },
+-                            "f:type": {}
+-                        },
+-                        "f:template": {
+-                            "f:metadata": {
+-                                "f:labels": {
+-                                    ".": {},
+-                                    "f:app": {}
+-                                }
+-                            },
+-                            "f:spec": {
+-                                "f:containers": {
+-                                    "k:{\"name\":\"nginx\"}": {
+-                                        ".": {},
+-                                        "f:args": {},
+-                                        "f:image": {},
+-                                        "f:imagePullPolicy": {},
+-                                        "f:livenessProbe": {
+-                                            ".": {},
+-                                            "f:failureThreshold": {},
+-                                            "f:initialDelaySeconds": {},
+-                                            "f:periodSeconds": {},
+-                                            "f:successThreshold": {},
+-                                            "f:tcpSocket": {
+-                                                ".": {},
+-                                                "f:port": {}
+-                                            },
+-                                            "f:timeoutSeconds": {}
+-                                        },
+-                                        "f:name": {},
+-                                        "f:ports": {
+-                                            ".": {},
+-                                            "k:{\"containerPort\":8443,\"protocol\":\"TCP\"}": {
+-                                                ".": {},
+-                                                "f:containerPort": {},
+-                                                "f:name": {},
+-                                                "f:protocol": {}
+-                                            }
+-                                        },
+-                                        "f:readinessProbe": {
+-                                            ".": {},
+-                                            "f:failureThreshold": {},
+-                                            "f:initialDelaySeconds": {},
+-                                            "f:periodSeconds": {},
+-                                            "f:successThreshold": {},
+-                                            "f:tcpSocket": {
+-                                                ".": {},
+-                                                "f:port": {}
+-                                            },
+-                                            "f:timeoutSeconds": {}
+-                                        },
+-                                        "f:resources": {},
+-                                        "f:terminationMessagePath": {},
+-                                        "f:terminationMessagePolicy": {},
+-                                        "f:volumeMounts": {
+-                                            ".": {},
+-                                            "k:{\"mountPath\":\"/certs\"}": {
+-                                                ".": {},
+-                                                "f:mountPath": {},
+-                                                "f:name": {},
+-                                                "f:readOnly": {}
+-                                            },
+-                                            "k:{\"mountPath\":\"/client-ca\"}": {
+-                                                ".": {},
+-                                                "f:mountPath": {},
+-                                                "f:name": {},
+-                                                "f:readOnly": {}
+-                                            },
+-                                            "k:{\"mountPath\":\"/etc/nginx/nginx.conf\"}": {
+-                                                ".": {},
+-                                                "f:mountPath": {},
+-                                                "f:name": {},
+-                                                "f:subPath": {}
+-                                            }
+-                                        }
+-                                    }
+-                                },
+-                                "f:dnsPolicy": {},
+-                                "f:restartPolicy": {},
+-                                "f:schedulerName": {},
+-                                "f:securityContext": {},
+-                                "f:serviceAccount": {},
+-                                "f:serviceAccountName": {},
+-                                "f:terminationGracePeriodSeconds": {},
+-                                "f:volumes": {
+-                                    ".": {},
+-                                    "k:{\"name\":\"client-ca\"}": {
+-                                        ".": {},
+-                                        "f:name": {},
+-                                        "f:secret": {
+-                                            ".": {},
+-                                            "f:defaultMode": {},
+-                                            "f:secretName": {}
+-                                        }
+-                                    },
+-                                    "k:{\"name\":\"nginx-conf\"}": {
+-                                        ".": {},
+-                                        "f:configMap": {
+-                                            ".": {},
+-                                            "f:defaultMode": {},
+-                                            "f:name": {}
+-                                        },
+-                                        "f:name": {}
+-                                    },
+-                                    "k:{\"name\":\"server-tls\"}": {
+-                                        ".": {},
+-                                        "f:name": {},
+-                                        "f:secret": {
+-                                            ".": {},
+-                                            "f:defaultMode": {},
+-                                            "f:secretName": {}
+-                                        }
+-                                    }
+-                                }
+-                            }
+-                        }
+-                    }
+-                },
+-                "manager": "OpenAPI-Generator",
+-                "operation": "Update",
+-                "time": "2026-12-22T11:51:09Z"
+-            },
+             {
+                 "apiVersion": "apps/v1",
+                 "fieldsType": "FieldsV1",
+@@ -188,13 +46,163 @@
+                 "operation": "Update",
+                 "subresource": "status",
+                 "time": "2026-12-22T11:51:20Z"
++            },
++            {
++                "apiVersion": "apps/v1",
++                "fieldsType": "FieldsV1",
++                "fieldsV1": {
++                    "f:metadata": {
++                        "f:labels": {
++                            ".": {},
++                            "f:app": {}
++                        }
++                    },
++                    "f:spec": {
++                        "f:progressDeadlineSeconds": {},
++                        "f:replicas": {},
++                        "f:revisionHistoryLimit": {},
++                        "f:selector": {},
++                        "f:strategy": {
++                            "f:rollingUpdate": {
++                                ".": {},
++                                "f:maxSurge": {},
++                                "f:maxUnavailable": {}
++                            },
++                            "f:type": {}
++                        },
++                        "f:template": {
++                            "f:metadata": {
++                                "f:annotations": {
++                                    ".": {},
++                                    "f:kubectl.kubernetes.io/restartedAt": {}
++                                },
++                                "f:labels": {
++                                    ".": {},
++                                    "f:app": {}
++                                }
++                            },
++                            "f:spec": {
++                                "f:containers": {
++                                    "k:{\"name\":\"nginx\"}": {
++                                        ".": {},
++                                        "f:args": {},
++                                        "f:image": {},
++                                        "f:imagePullPolicy": {},
++                                        "f:livenessProbe": {
++                                            ".": {},
++                                            "f:failureThreshold": {},
++                                            "f:initialDelaySeconds": {},
++                                            "f:periodSeconds": {},
++                                            "f:successThreshold": {},
++                                            "f:tcpSocket": {
++                                                ".": {},
++                                                "f:port": {}
++                                            },
++                                            "f:timeoutSeconds": {}
++                                        },
++                                        "f:name": {},
++                                        "f:ports": {
++                                            ".": {},
++                                            "k:{\"containerPort\":8443,\"protocol\":\"TCP\"}": {
++                                                ".": {},
++                                                "f:containerPort": {},
++                                                "f:name": {},
++                                                "f:protocol": {}
++                                            }
++                                        },
++                                        "f:readinessProbe": {
++                                            ".": {},
++                                            "f:failureThreshold": {},
++                                            "f:initialDelaySeconds": {},
++                                            "f:periodSeconds": {},
++                                            "f:successThreshold": {},
++                                            "f:tcpSocket": {
++                                                ".": {},
++                                                "f:port": {}
++                                            },
++                                            "f:timeoutSeconds": {}
++                                        },
++                                        "f:resources": {},
++                                        "f:terminationMessagePath": {},
++                                        "f:terminationMessagePolicy": {},
++                                        "f:volumeMounts": {
++                                            ".": {},
++                                            "k:{\"mountPath\":\"/certs\"}": {
++                                                ".": {},
++                                                "f:mountPath": {},
++                                                "f:name": {},
++                                                "f:readOnly": {}
++                                            },
++                                            "k:{\"mountPath\":\"/client-ca\"}": {
++                                                ".": {},
++                                                "f:mountPath": {},
++                                                "f:name": {},
++                                                "f:readOnly": {}
++                                            },
++                                            "k:{\"mountPath\":\"/etc/nginx/nginx.conf\"}": {
++                                                ".": {},
++                                                "f:mountPath": {},
++                                                "f:name": {},
++                                                "f:subPath": {}
++                                            }
++                                        }
++                                    }
++                                },
++                                "f:dnsPolicy": {},
++                                "f:restartPolicy": {},
++                                "f:schedulerName": {},
++                                "f:securityContext": {},
++                                "f:serviceAccount": {},
++                                "f:serviceAccountName": {},
++                                "f:terminationGracePeriodSeconds": {},
++                                "f:volumes": {
++                                    ".": {},
++                                    "k:{\"name\":\"client-ca\"}": {
++                                        ".": {},
++                                        "f:name": {},
++                                        "f:secret": {
++                                            ".": {},
++                                            "f:defaultMode": {},
++                                            "f:secretName": {}
++                                        }
++                                    },
++                                    "k:{\"name\":\"nginx-conf\"}": {
++                                        ".": {},
++                                        "f:configMap": {
++                                            ".": {},
++                                            "f:defaultMode": {},
++                                            "f:name": {}
++                                        },
++                                        "f:name": {}
++                                    },
++                                    "k:{\"name\":\"server-tls\"}": {
++                                        ".": {},
++                                        "f:name": {},
++                                        "f:secret": {
++                                            ".": {},
++                                            "f:defaultMode": {},
++                                            "f:secretName": {}
++                                        }
++                                    }
++                                }
++                            }
++                        }
++                    }
++                },
++                "manager": "OpenAPI-Generator",
++                "operation": "Update",
++                "time": "2026-12-22T11:52:04Z"
+             }
+         ],
+-        "resourceVersion": "57772"
++        "resourceVersion": "57969"
+     },
+     "spec": {
+         "template": {
+-            "metadata": {}
++            "metadata": {
++                "annotations": {
++                    "kubectl.kubernetes.io/restartedAt": "2026-12-22T11:51:03Z"
++                }
++            }
+         }
+     }
+ }
+
+changed: [localhost]
+
+TASK [Wait for grafana-echo deployment to become ready (post-restart)] *********
+ok: [localhost]
+
+TASK [Wait for secret rotation to propagate to pod volume mounts] **************
+Pausing for 90 seconds
+ok: [localhost]
+
+TASK [Get grafana-echo pod for log inspection (post-rotation)] *****************
+ok: [localhost]
+
+TASK [Trigger Kiali to call Grafana endpoint (post-rotation)] ******************
+ok: [localhost]
+
+TASK [Fetch and verify echo service logs (post-rotation)] **********************
+ok: [localhost]
+
+TASK [Verify post-rotation credentials were used by Kiali] *********************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Verified Kiali used echo-user2:echo-pass2 credentials and the rotated client certificate after rotation WITHOUT restarting"
+}
+
+TASK [Record Kiali restart/pod info after test] ********************************
+ok: [localhost]
+
+TASK [set_fact] ****************************************************************
+ok: [localhost]
+
+TASK [Assert Kiali container did not restart during secret rotation] ***********
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Kiali container did not restart during secret rotation"
+}
+
+TASK [Assert Kiali pod was not recreated during secret rotation] ***************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Kiali pod was not recreated (same pod: [kiali-65c5994ccf-5p2h4])"
+}
+
+TASK [Set WRONG CA in kiali-cabundle ConfigMap (negative test)] ****************
+--- before
++++ after
+@@ -1,6 +1,6 @@
+ {
+     "data": {
+-        "additional-ca-bundle.pem": "-----BEGIN CERTIFICATE-----\nMIIC6jCCAdKgAwIBAgIUAoFZzaHPmfCWIMfJU69lcaapbLMwDQYJKoZIhvcNAQEL\nBQAwFTETMBEGA1UEAwwKVGVzdENBLU5ldzAeFw0yNjEyMDQyMDQyNDFaFw0zNjEy\nMDEyMDQyNDFaMBUxEzARBgNVBAMMClRlc3RDQS1OZXcwggEiMA0GCSqGSIb3DQEB\nAQUAA4IBDwAwggEKAoIBAQDfCt8OlC90boVlBWvcUoYz2TnEJ3EJ0BGd3viZHhs7\ncUgK2tUsjsYLx9I3zEEDaoP5Ifdz3JYDSzoeY4Zk9fkFUDR3mfqy7th2rxVlVsTz\nEHbULXx7qJ0CWR6W05uoMcZ/X2T2Lu1wVAqHGa+ZzL4bj7AUeqCcypTXhNmFHjB/\nN0waBGBQrWjCjnsjrZrAX5VEDbbvjyPwejWfnK2M0zk9NoOD1ZE40sYZt9tksgFi\nERIpaEp+ZAn2NcuaL1E4tsVASk6y8CVgo2GVtk7u9NDnA9TdrPR2Sg4WNfog1rVL\ngSPBnzvhO/d6kRqg6fYXR90nQdtvCpUJEvF158Q33GbpAgMBAAGjMjAwMB0GA1Ud\nDgQWBBSei827b7jzP/Ryz4MDm26HeQANlDAPBgNVHRMBAf8EBTADAQH/MA0GCSqG\nSIb3DQEBCwUAA4IBAQBjZRi++YX30DWcuihRLlyCJtAKeZZE+xvda/kMM9EG8lTE\n6nQX5cJYsTK/LNsjg7GQjZpoy8u+4+s7BMsVOjMWBaMwQNNzU1rrEEz2zuvFIjuT\ngu5T8rTcP7zaWjuk2bFcSp9mAL6cTQB0weSYehyXZI1GwFF5dF985S8kXv7sYuKn\n8ozWgdq4ffQqZKrNQ38ijpNpqjNeOoiKgmuUMeIWneUbW95cmUgTeR3QRnOlmk7/\nOs86sVZ2hiJTagYIlzv8+iio7q26PkUFmfUcbINHmfFcSDF03yVSZBtjwj/hCVLn\nqsv+9Z7pMRm/rSvk3p3dSrnqJIID0erVJ9vMDrwM\n-----END CERTIFICATE-----"
++        "additional-ca-bundle.pem": "-----BEGIN CERTIFICATE-----\nMIIC6jCCAdKgAwIBAgIUdYMbRnNYYalMzRNrq2c69+dzt0AwDQYJKoZIhvcNAQEL\nBQAwFTETMBEGA1UEAwwKVGVzdENBLU9sZDAeFw0yNjEyMDQyMDQyNDFaFw0zNjEy\nMDEyMDQyNDFaMBUxEzARBgNVBAMMClRlc3RDQS1PbGQwggEiMA0GCSqGSIb3DQEB\nAQUAA4IBDwAwggEKAoIBAQC3BCVRnCZNay9XVbmSNCG8ZDVYoVa3DLnwrJkoJFG/\n4ZMPShsUxd8zIw750r1ks4yjcBE4Rm98jdi2HUe+QhSjM6lZcq2XMykIi2ds3fXN\nYHwJPkNSPKV5gWaoP77FkIysoezwmy7CIMD53WZ51yMMm4dxBZvvfQzsYOdyqmPG\nkKXz1AApFPBkUD/fGn0xMDieBrqkX024NHcvO1xKAIuaeW14mnsaed4+Ra/YjcQf\n5UzY94CAJDHss+/wr1BZcDEsgKcJzG+3/kCRXrhZU5Lg8dg8L+/RidMJWmppKZry\nwQ95YnBOlbf2tj3YZNaTFO6O9yvFHt58LDnShaZW5Y2/AgMBAAGjMjAwMB0GA1Ud\nDgQWBBT3lcX0aIyFcDkFhdcw/b28af9p5zAPBgNVHRMBAf8EBTADAQH/MA0GCSqG\nSIb3DQEBCwUAA4IBAQAyqZfW6C6E477nS9uAqGDUcuImNqqNf/WgXPJ5q4q0zn6k\ni9/KFbBVe3qjPVv5y5KMT8Nu5K0ruAIjDvExoK0yKMnD/hv1/ZTu2l7Gq8BPA6QK\nwlNeEvtN62Yep9zM9YLEoNvEMqaKslGsi/bsYei6dXwCXoRuj5LKlPilEaTl6wf9\nCBwmoll/byTy1PgOumB0G8BXFu9klGMPKF8kjBWQ7RAZHIDLm36fLq/Gi3BlGshJ\n0JprCSxuzQuSImaLFgiICsmKQv6P6Np7QR6bne9ScAIBKF4wiLO7qggdaJjYtcce\nZIroq692a7zo7arq33TQjWe2fVFz3uSy1wZBv+Up\n-----END CERTIFICATE-----"
+     },
+     "metadata": {
+         "managedFields": [
+@@ -15,9 +15,9 @@
+                 },
+                 "manager": "OpenAPI-Generator",
+                 "operation": "Update",
+-                "time": "2026-12-22T11:52:03Z"
++                "time": "2026-12-22T11:53:37Z"
+             }
+         ],
+-        "resourceVersion": "57963"
++        "resourceVersion": "58213"
+     }
+ }
+
+changed: [localhost]
+
+TASK [Wait for wrong CA to propagate to Kiali] *********************************
+Pausing for 90 seconds
+ok: [localhost]
+
+TASK [Trigger Kiali to call Grafana endpoint (with wrong CA)] ******************
+ok: [localhost]
+
+TASK [Get Kiali pod logs to verify TLS error] **********************************
+ok: [localhost]
+
+TASK [Verify Kiali logs show certificate validation error (negative test)] *****
+ok: [localhost] => {
+    "changed": false,
+    "msg": "Negative test PASSED: Kiali correctly failed TLS validation with wrong CA"
+}
+
+TASK [Delete external auth rotation test resources] ****************************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=85   changed=12   unreachable=0    failed=0    skipped=6    rescued=0    ignored=0
+
+INFO     Running external-auth-rotation-test > destroy
+DEBUG: ANSIBLE ENVIRONMENT:
+ANSIBLE_COLLECTIONS_PATH: /home/runner/.cache/molecule/operator/external-auth-rotation-test/collections:/home/runner/.ansible/collections:/usr/share/ansible/collections:/etc/ansible/collections
+ANSIBLE_CONFIG: /home/runner/.cache/molecule/operator/external-auth-rotation-test/ansible.cfg
+ANSIBLE_FILTER_PLUGINS: /usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/filter:/home/runner/.cache/molecule/operator/external-auth-rotation-test/plugins/filter:/tmp/molecule/operator/plugins/filter:/home/runner/.ansible/plugins/filter:/usr/share/ansible/plugins/filter
+ANSIBLE_LIBRARY: /usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/modules:/usr/local/lib/python3.11/site-packages/molecule_plugins/vagrant/modules:/home/runner/.cache/molecule/operator/external-auth-rotation-test/library:/tmp/molecule/operator/library:/home/runner/.ansible/plugins/modules:/usr/share/ansible/plugins/modules
+ANSIBLE_ROLES_PATH: /home/runner/.cache/molecule/operator/external-auth-rotation-test/roles:/tmp/molecule:/home/runner/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles
+
+DEBUG: MOLECULE ENVIRONMENT:
+MOLECULE_CLUSTER_TYPE: openshift
+MOLECULE_DEBUG: 'True'
+MOLECULE_DEPENDENCY_NAME: galaxy
+MOLECULE_DRIVER_NAME: podman
+MOLECULE_DUMP_LOGS_ON_ERROR: 'true'
+MOLECULE_ENV_FILE: /tmp/molecule/operator/.env.yml
+MOLECULE_EPHEMERAL_DIRECTORY: /home/runner/.cache/molecule/operator/external-auth-rotation-test
+MOLECULE_FILE: /home/runner/.cache/molecule/operator/external-auth-rotation-test/molecule.yml
+MOLECULE_HELM_CHARTS_REPO: /tmp/molecule/helm-charts-repo
+MOLECULE_INSTANCE_CONFIG: /home/runner/.cache/molecule/operator/external-auth-rotation-test/instance_config.yml
+MOLECULE_INVENTORY_FILE: /home/runner/.cache/molecule/operator/external-auth-rotation-test/inventory/ansible_inventory.yml
+MOLECULE_KIALI_CR_SPEC_VERSION: default
+MOLECULE_OPERATOR_INSTALLER: helm
+MOLECULE_OPERATOR_PROFILER_ENABLED: 'true'
+MOLECULE_OSSMCONSOLE_CR_SPEC_VERSION: default
+MOLECULE_PROJECT_DIRECTORY: /tmp/molecule/operator
+MOLECULE_PROVISIONER_NAME: ansible
+MOLECULE_SCENARIO_DIRECTORY: /tmp/molecule/operator/molecule/external-auth-rotation-test
+MOLECULE_SCENARIO_NAME: external-auth-rotation-test
+MOLECULE_STATE_FILE: /home/runner/.cache/molecule/operator/external-auth-rotation-test/state.yml
+MOLECULE_VERIFIER_NAME: ansible
+MOLECULE_VERIFIER_TEST_DIRECTORY: /tmp/molecule/operator/molecule/external-auth-rotation-test/tests
+MOLECULE_WAIT_RETRIES: '360'
+
+DEBUG: SHELL REPLAY:
+ANSIBLE_COLLECTIONS_PATH=/home/runner/.cache/molecule/operator/external-auth-rotation-test/collections:/home/runner/.ansible/collections:/usr/share/ansible/collections:/etc/ansible/collections ANSIBLE_CONFIG=/home/runner/.cache/molecule/operator/external-auth-rotation-test/ansible.cfg ANSIBLE_FILTER_PLUGINS=/usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/filter:/home/runner/.cache/molecule/operator/external-auth-rotation-test/plugins/filter:/tmp/molecule/operator/plugins/filter:/home/runner/.ansible/plugins/filter:/usr/share/ansible/plugins/filter ANSIBLE_LIBRARY=/usr/local/lib/python3.11/site-packages/molecule/provisioner/ansible/plugins/modules:/usr/local/lib/python3.11/site-packages/molecule_plugins/vagrant/modules:/home/runner/.cache/molecule/operator/external-auth-rotation-test/library:/tmp/molecule/operator/library:/home/runner/.ansible/plugins/modules:/usr/share/ansible/plugins/modules ANSIBLE_ROLES_PATH=/home/runner/.cache/molecule/operator/external-auth-rotation-test/roles:/tmp/molecule:/home/runner/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles MOLECULE_CLUSTER_TYPE=openshift MOLECULE_DEBUG=True MOLECULE_DEPENDENCY_NAME=galaxy MOLECULE_DRIVER_NAME=podman MOLECULE_DUMP_LOGS_ON_ERROR=true MOLECULE_ENV_FILE=/tmp/molecule/operator/.env.yml MOLECULE_EPHEMERAL_DIRECTORY=/home/runner/.cache/molecule/operator/external-auth-rotation-test MOLECULE_FILE=/home/runner/.cache/molecule/operator/external-auth-rotation-test/molecule.yml MOLECULE_HELM_CHARTS_REPO=/tmp/molecule/helm-charts-repo MOLECULE_INSTANCE_CONFIG=/home/runner/.cache/molecule/operator/external-auth-rotation-test/instance_config.yml MOLECULE_INVENTORY_FILE=/home/runner/.cache/molecule/operator/external-auth-rotation-test/inventory/ansible_inventory.yml MOLECULE_KIALI_CR_SPEC_VERSION=default MOLECULE_OPERATOR_INSTALLER=helm MOLECULE_OPERATOR_PROFILER_ENABLED=true MOLECULE_OSSMCONSOLE_CR_SPEC_VERSION=default MOLECULE_PROJECT_DIRECTORY=/tmp/molecule/operator MOLECULE_PROVISIONER_NAME=ansible MOLECULE_SCENARIO_DIRECTORY=/tmp/molecule/operator/molecule/external-auth-rotation-test MOLECULE_SCENARIO_NAME=external-auth-rotation-test MOLECULE_STATE_FILE=/home/runner/.cache/molecule/operator/external-auth-rotation-test/state.yml MOLECULE_VERIFIER_NAME=ansible MOLECULE_VERIFIER_TEST_DIRECTORY=/tmp/molecule/operator/molecule/external-auth-rotation-test/tests MOLECULE_WAIT_RETRIES=360
+
+
+PLAY [Destroy external-auth-rotation-test] *************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+PLAY [Remove OpenShift Security Context Constraints] ***************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [include_tasks] ***********************************************************
+included: /tmp/molecule/operator/molecule/common/cluster-info.yml for localhost
+
+TASK [Get information about the cluster] ***************************************
+ok: [localhost]
+
+TASK [Determine the cluster type] **********************************************
+ok: [localhost]
+
+TASK [Remove anyuid Security Context Constraint for grafana-echo] **************
+changed: [localhost]
+
+PLAY [Destroy] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [include_tasks] ***********************************************************
+included: /tmp/molecule/operator/molecule/common/cluster-info.yml for localhost
+
+TASK [Get information about the cluster] ***************************************
+ok: [localhost]
+
+TASK [Determine the cluster type] **********************************************
+ok: [localhost]
+
+TASK [Determine if the operator installation is managed externally or not] *****
+ok: [localhost]
+
+TASK [Remove Kiali CR] *********************************************************
+changed: [localhost]
+
+TASK [Wait for Kiali ConfigMap to be uninstalled] ******************************
+ok: [localhost]
+
+TASK [Uninstall Operator via Helm] *********************************************
+changed: [localhost]
+
+TASK [Remove CRDs] *************************************************************
+changed: [localhost]
+
+TASK [Removing Operator namespace] *********************************************
+changed: [localhost]
+
+TASK [Removing CR namespace if it is different than control plane and operator namespace] ***
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=16   changed=5    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0
+
+INFO     Pruning extra files from scenario ephemeral directory
+Molecule test passed: external-auth-rotation-test
+
+molecule-tests-volume

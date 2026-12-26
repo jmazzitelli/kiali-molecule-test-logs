@@ -1,0 +1,36 @@
+<testsuites  id="0" name="kiali molecule tests" tests="24" failures="4" time="6023">
+  <testsuite id="0" name="kiali molecule tests" tests="24" failures="4" time="6023">
+    <testcase id="accessible-namespaces-test" name="accessible-namespaces-test" classname="accessible-namespaces-test" time="375"></testcase>
+    <testcase id="affinity-tolerations-resources-test" name="affinity-tolerations-resources-test" classname="affinity-tolerations-resources-test" time="202"></testcase>
+    <testcase id="api-test" name="api-test" classname="api-test" time="191"></testcase>
+    <testcase id="cluster-wide-access-test" name="cluster-wide-access-test" classname="cluster-wide-access-test" time="249">
+      <failure type="error" message="For details, see /tmp/KIALI-GIT/kiali-molecule-test-logs/molecule-tests-2026-12-17_02-12-13/cluster-wide-access-test.log"/>
+    </testcase>
+    <testcase id="config-values-test" name="config-values-test" classname="config-values-test" time="332"></testcase>
+    <testcase id="containers-test" name="containers-test" classname="containers-test" time="282"></testcase>
+    <testcase id="default-namespace-test" name="default-namespace-test" classname="default-namespace-test" time="140"></testcase>
+    <testcase id="external-auth-rotation-test" name="external-auth-rotation-test" classname="external-auth-rotation-test" time="363"></testcase>
+    <testcase id="grafana-test" name="grafana-test" classname="grafana-test" time="186"></testcase>
+    <testcase id="instance-name-test" name="instance-name-test" classname="instance-name-test" time="172"></testcase>
+    <testcase id="jaeger-test" name="jaeger-test" classname="jaeger-test" time="257"></testcase>
+    <testcase id="metrics-test" name="metrics-test" classname="metrics-test" time="301"></testcase>
+    <testcase id="null-cr-values-test" name="null-cr-values-test" classname="null-cr-values-test" time="129"></testcase>
+    <testcase id="only-view-only-mode-test" name="only-view-only-mode-test" classname="only-view-only-mode-test" time="132">
+      <failure type="error" message="For details, see /tmp/KIALI-GIT/kiali-molecule-test-logs/molecule-tests-2026-12-17_02-12-13/only-view-only-mode-test.log"/>
+    </testcase>
+    <testcase id="openid-openshift-test" name="openid-openshift-test" classname="openid-openshift-test" time="647"></testcase>
+    <testcase id="os-console-links-test" name="os-console-links-test" classname="os-console-links-test" time="269"></testcase>
+    <testcase id="ossmconsole-config-values-test" name="ossmconsole-config-values-test" classname="ossmconsole-config-values-test" time="213"></testcase>
+    <testcase id="ossmconsole-lite-test" name="ossmconsole-lite-test" classname="ossmconsole-lite-test" time="514"></testcase>
+    <testcase id="ossmconsole-tls-profile-test" name="ossmconsole-tls-profile-test" classname="ossmconsole-tls-profile-test" time="198"></testcase>
+    <testcase id="remote-cluster-resources-test" name="remote-cluster-resources-test" classname="remote-cluster-resources-test" time="187">
+      <failure type="error" message="For details, see /tmp/KIALI-GIT/kiali-molecule-test-logs/molecule-tests-2026-12-17_02-12-13/remote-cluster-resources-test.log"/>
+    </testcase>
+    <testcase id="roles-test" name="roles-test" classname="roles-test" time="132">
+      <failure type="error" message="For details, see /tmp/KIALI-GIT/kiali-molecule-test-logs/molecule-tests-2026-12-17_02-12-13/roles-test.log"/>
+    </testcase>
+    <testcase id="rolling-restart-test" name="rolling-restart-test" classname="rolling-restart-test" time="157"></testcase>
+    <testcase id="tls-profile-test" name="tls-profile-test" classname="tls-profile-test" time="244"></testcase>
+    <testcase id="token-test" name="token-test" classname="token-test" time="151"></testcase>
+  </testsuite>
+</testsuites>
